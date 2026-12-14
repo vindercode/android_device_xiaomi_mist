@@ -1,0 +1,1 @@
+/firmware                      -l u:object_r:rootfs:s0
