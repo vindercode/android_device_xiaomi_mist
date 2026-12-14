@@ -19,6 +19,12 @@ sh_binary {
     vendor: true,
 }
 
+sh_binary {
+    name: "mist-modem-config",
+    src: "rootdir/mist-modem-config.sh",
+    vendor: true,
+}
+
 install_symlink {
     name: "firmware_wlanmdsp.otaupdate_symlink",
     vendor: true,
@@ -32,4 +38,11 @@ install_symlink {
     vendor: true,
     installed_location: "etc/mixer_paths_ravelin_qrd.xml",
     symlink_target: "audio/sku_ravelin/mixer_paths_ravelin_qrd.xml",
+}
+
+install_symlink {
+    name: "mist_wlan_adrastea_config",
+    vendor: true,
+    installed_location: "firmware/wlan/qca_cld/adrastea/WCNSS_qcom_cfg.ini",
+    symlink_target: "/vendor/etc/wifi/adrastea/WCNSS_qcom_cfg.ini",
 }
