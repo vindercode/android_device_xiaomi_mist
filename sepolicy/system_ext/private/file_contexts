@@ -1,2 +1,1 @@
 /firmware                      -l u:object_r:rootfs:s0
-/(system_ext|system/system_ext)/bin/qtiaudiohalvendorextn    u:object_r:mist_audio_vendor_extension_exec:s0
