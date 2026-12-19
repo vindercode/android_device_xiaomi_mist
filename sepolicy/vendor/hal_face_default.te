@@ -4,3 +4,6 @@ get_prop(hal_face_default, camera_config_prop)
 
 # Match stock's camera Binder and buffer access for the face HAL.
 binder_call(hal_face_default, cameraserver)
+
+# The HAL-owned preview allocates graphics buffers through stable AIDL.
+hal_client_domain(hal_face_default, hal_graphics_allocator)
