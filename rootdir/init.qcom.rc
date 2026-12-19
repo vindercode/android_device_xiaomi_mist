@@ -120,6 +120,10 @@ on property:init.svc.vendor.per_mgr=running
     start vendor.per_proxy
 
 on property:sys.boot_completed=1
+    # Switch both Ravelin CPU clusters from the boot governor to WALT.
+    write /sys/devices/system/cpu/cpufreq/policy0/scaling_governor walt
+    write /sys/devices/system/cpu/cpufreq/policy6/scaling_governor walt
+
     # Qualcomm PerflocksD waits for this signal before accepting hints.
     setprop vendor.post_boot.parsed 1
     # ICNSS owns early Adrastea calibration. Let CNSS connect afterward.
