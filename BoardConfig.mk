@@ -54,18 +54,21 @@ BOARD_RECOVERY_MKBOOTIMG_ARGS := --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_KERNEL_IMAGE_NAME := Image
 TARGET_KERNEL_VERSION := 6.6
-# Kleaf builds Mist and its external modules as one bundle before the ROM build.
-# Lineage packages the staged files with its own ramdisks and AVB settings.
-MIST_KERNEL_VARIANT ?= source
-ifeq ($(MIST_KERNEL_VARIANT),source)
+# Inline mode generates the kernel bundle on demand from the Lineage graph.
+MIST_KERNEL_VARIANT ?= inline
+ifeq ($(MIST_KERNEL_VARIANT),inline)
+include $(DEVICE_PATH)/kleaf/board.mk
+else ifeq ($(MIST_KERNEL_VARIANT),source)
 MIST_KERNEL_INPUTS := $(OUT_DIR)/mist-source-kernel/inputs
 else ifeq ($(MIST_KERNEL_VARIANT),stock)
 MIST_KERNEL_INPUTS := kernel/xiaomi/mist/prebuilts
 else
-$(error Unknown Mist kernel variant '$(MIST_KERNEL_VARIANT)'; expected source or stock)
+$(error Unknown Mist kernel variant '$(MIST_KERNEL_VARIANT)'; expected inline, source or stock)
 endif
 
+ifneq ($(MIST_KERNEL_VARIANT),inline)
 BOARD_PREBUILT_DTBIMAGE_DIR := $(MIST_KERNEL_INPUTS)/dtbs
+endif
 BOARD_PREBUILT_DTBOIMAGE := $(MIST_KERNEL_INPUTS)/dtbo.img
 TARGET_KERNEL_SOURCE :=
 TARGET_PREBUILT_KERNEL := $(MIST_KERNEL_INPUTS)/Image
@@ -91,20 +94,22 @@ ifeq ($(wildcard $(BOARD_PREBUILT_DTBIMAGE_DIR)/*.dtb),)
 $(error Missing Mist Kleaf DTB files in $(BOARD_PREBUILT_DTBIMAGE_DIR))
 endif
 endif
+BOARD_DO_NOT_STRIP_VENDOR_RAMDISK_MODULES := true
+BOARD_DO_NOT_STRIP_VENDOR_MODULES := true
+ifneq ($(MIST_KERNEL_VARIANT),inline)
 # Kati expands these values in eval-generated rules, so remove file newlines
 # while preserving the stock order of the module names.
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(wildcard $(MIST_VENDOR_RAMDISK_MODULES)/*.ko)
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(file <$(MIST_VENDOR_RAMDISK_MODULES)/modules.load))
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(file <$(MIST_VENDOR_RAMDISK_MODULES)/modules.load.recovery))
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(MIST_VENDOR_RAMDISK_MODULES)/modules.blocklist
-BOARD_DO_NOT_STRIP_VENDOR_RAMDISK_MODULES := true
 BOARD_VENDOR_KERNEL_MODULES := $(wildcard $(MIST_VENDOR_MODULES)/*.ko)
 # Adrastea binds to ICNSS2. Keep the unused CNSS2 module out of auto-load.
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(filter-out cnss2.ko,$(strip $(file <$(MIST_VENDOR_MODULES)/modules.load)))
 BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(MIST_VENDOR_MODULES)/modules.blocklist
-BOARD_DO_NOT_STRIP_VENDOR_MODULES := true
 BOARD_SYSTEM_KERNEL_MODULES := $(wildcard $(MIST_SYSTEM_MODULES)/*.ko)
 BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(file <$(MIST_SYSTEM_MODULES)/modules.load))
+endif
 
 # A/B physical partition lengths and logical group limits from the active device.
 BOARD_BOOTIMAGE_PARTITION_SIZE := 100663296
