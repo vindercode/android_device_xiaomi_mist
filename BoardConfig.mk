@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 
 DEVICE_PATH := device/xiaomi/mist
-MIST_KERNEL_PREBUILTS := kernel/xiaomi/mist/prebuilts
 
 TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-2a-dotprod
@@ -53,18 +52,45 @@ BOARD_MKBOOTIMG_ARGS := --header_version $(BOARD_BOOT_HEADER_VERSION) \
 BOARD_MKBOOTIMG_INIT_ARGS := --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 BOARD_RECOVERY_MKBOOTIMG_ARGS := --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
-BOARD_PREBUILT_DTBIMAGE_DIR := $(MIST_KERNEL_PREBUILTS)/dtbs
-BOARD_PREBUILT_DTBOIMAGE := $(MIST_KERNEL_PREBUILTS)/dtbo.img
 BOARD_KERNEL_IMAGE_NAME := Image
 TARGET_KERNEL_VERSION := 6.6
-# The kernel/mist checkout contains prebuilts, so leave the source selector empty.
+# Kleaf builds Mist and its external modules as one bundle before the ROM build.
+# Lineage packages the staged files with its own ramdisks and AVB settings.
+MIST_KERNEL_VARIANT ?= source
+ifeq ($(MIST_KERNEL_VARIANT),source)
+MIST_KERNEL_INPUTS := $(OUT_DIR)/mist-source-kernel/inputs
+else ifeq ($(MIST_KERNEL_VARIANT),stock)
+MIST_KERNEL_INPUTS := kernel/xiaomi/mist/prebuilts
+else
+$(error Unknown Mist kernel variant '$(MIST_KERNEL_VARIANT)'; expected source or stock)
+endif
+
+BOARD_PREBUILT_DTBIMAGE_DIR := $(MIST_KERNEL_INPUTS)/dtbs
+BOARD_PREBUILT_DTBOIMAGE := $(MIST_KERNEL_INPUTS)/dtbo.img
 TARGET_KERNEL_SOURCE :=
-TARGET_PREBUILT_KERNEL := $(MIST_KERNEL_PREBUILTS)/Image
+TARGET_PREBUILT_KERNEL := $(MIST_KERNEL_INPUTS)/Image
 $(call soong_config_set_bool,mist_kernel,use_prebuilt_headers,true)
 
-MIST_VENDOR_RAMDISK_MODULES := $(MIST_KERNEL_PREBUILTS)/modules/vendor_boot
-MIST_VENDOR_MODULES := $(MIST_KERNEL_PREBUILTS)/modules/vendor_dlkm
-MIST_SYSTEM_MODULES := $(MIST_KERNEL_PREBUILTS)/modules/system_dlkm
+MIST_VENDOR_RAMDISK_MODULES := $(MIST_KERNEL_INPUTS)/modules/vendor_boot
+MIST_VENDOR_MODULES := $(MIST_KERNEL_INPUTS)/modules/vendor_dlkm
+MIST_SYSTEM_MODULES := $(MIST_KERNEL_INPUTS)/modules/system_dlkm
+
+ifeq ($(MIST_KERNEL_VARIANT),source)
+MIST_KERNEL_REQUIRED_INPUTS := \
+    $(TARGET_PREBUILT_KERNEL) $(BOARD_PREBUILT_DTBOIMAGE) \
+    $(MIST_VENDOR_RAMDISK_MODULES)/modules.load \
+    $(MIST_VENDOR_RAMDISK_MODULES)/modules.load.recovery \
+    $(MIST_VENDOR_RAMDISK_MODULES)/modules.blocklist \
+    $(MIST_VENDOR_MODULES)/modules.load $(MIST_VENDOR_MODULES)/modules.blocklist \
+    $(MIST_SYSTEM_MODULES)/modules.load
+MIST_KERNEL_MISSING_INPUTS := $(filter-out $(wildcard $(MIST_KERNEL_REQUIRED_INPUTS)),$(MIST_KERNEL_REQUIRED_INPUTS))
+ifneq ($(strip $(MIST_KERNEL_MISSING_INPUTS)),)
+$(error Incomplete Mist Kleaf inputs: $(MIST_KERNEL_MISSING_INPUTS))
+endif
+ifeq ($(wildcard $(BOARD_PREBUILT_DTBIMAGE_DIR)/*.dtb),)
+$(error Missing Mist Kleaf DTB files in $(BOARD_PREBUILT_DTBIMAGE_DIR))
+endif
+endif
 # Kati expands these values in eval-generated rules, so remove file newlines
 # while preserving the stock order of the module names.
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(wildcard $(MIST_VENDOR_RAMDISK_MODULES)/*.ko)
