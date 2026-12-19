@@ -31,6 +31,44 @@ def fix_ims_apk(_context, _file, file_path, *, tmp_dir=None):
     patch_ims_apk(Path(file_path))
 
 
+def strip_unavailable_perf_resources(_context, _file, file_path, *, tmp_dir=None):
+    # The low 14 bits select the cluster or core within a resource.
+    unavailable = {
+        0x40C68000,  # sched_load_boost
+        0x40CA8000,  # sched_prefer_spread
+        0x4143C000,  # hispeed_freq
+        0x41440000,  # hispeed_load
+    }
+
+    def filter_resources(match):
+        if match[1] is None:
+            return match[0]
+        tokens = match[1].split(",")
+        trailing_comma = len(tokens) > 1 and not tokens[-1].strip()
+        trailing_space = tokens.pop() if trailing_comma else ""
+        if len(tokens) % 2:
+            raise ValueError(f"Unpaired Perf HAL resource in {file_path}")
+        pairs = list(zip(tokens[::2], tokens[1::2]))
+        kept = [
+            (opcode, value) for opcode, value in pairs
+            if (int(opcode.strip(), 0) & ~0x3FFF) not in unavailable
+        ]
+        if len(kept) == len(pairs):
+            return match[0]
+        if not kept:
+            raise ValueError(f"All resources in a Perf HAL hint were removed in {file_path}")
+        resources = ",".join(token for pair in kept for token in pair).lstrip()
+        if trailing_comma:
+            resources += "," + trailing_space
+        return f'Resources="{resources}"'
+
+    path = Path(file_path)
+    config = path.read_text()
+    updated = re.sub(r'<!--.*?-->|\bResources="([^"]*)"', filter_resources, config, flags=re.S)
+    if updated != config:
+        path.write_text(updated)
+
+
 blob_fixups = {
     # Lineage's 4 s / 8 s debounce timers must fit in the retained lux history.
     "product/etc/displayconfig/display_id_4630947209283464321.xml": blob_fixup().regex_replace(
@@ -38,6 +76,12 @@ blob_fixups = {
         "<ambientLightHorizonLong>10000</ambientLightHorizonLong>",
     ),
     "system_ext/priv-app/ims/ims.apk": blob_fixup().call(fix_ims_apk, need_tmp_dir=False),
+    "vendor/etc/perf/perfboostsconfig.xml": blob_fixup().call(
+        strip_unavailable_perf_resources, need_tmp_dir=False,
+    ),
+    "vendor/etc/powerhint.xml": blob_fixup().call(
+        strip_unavailable_perf_resources, need_tmp_dir=False,
+    ),
     # Mist's kernel publishes the CPU hotplug event under kernel_kobj.
     "vendor/etc/perf/commonsysnodesconfigs.xml": blob_fixup().regex_replace(
         r"(Idx=\"0x3\" Node=\")/sys/module/msm_performance/events/cpu_hotplug",
