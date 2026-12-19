@@ -1,0 +1,6 @@
+# Mist's face HAL uses the vendor NDK camera service for enrollment frames.
+allow hal_face_default fwk_camera_service:service_manager find;
+get_prop(hal_face_default, camera_config_prop)
+
+# Match stock's camera Binder and buffer access for the face HAL.
+binder_call(hal_face_default, cameraserver)
