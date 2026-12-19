@@ -38,8 +38,9 @@ if [[ ! -x "$setup" || ! -r "$manifest" ]]; then
     exit 1
 fi
 
-# The existing workspace remains editable until the synced source pins change.
-fingerprint=$({ sha256sum < "$manifest"; sha256sum < "$setup"; } | sha256sum | cut -d ' ' -f1)
+# Include the resolved branch tips so a sync can invalidate the cached seed.
+revisions=$("$setup" "$checkout" --revisions)
+fingerprint=$({ sha256sum < "$manifest"; sha256sum < "$setup"; printf '%s\n' "$revisions"; } | sha256sum | cut -d ' ' -f1)
 if [[ -d "$workspace" && -r "$stamp" && "$(<"$stamp")" == "$fingerprint" ]]; then
     touch "$stamp"
     exit 0
@@ -48,6 +49,10 @@ fi
 staging=$(mktemp -d "$output/source.XXXXXXXX")
 trap 'rm -rf -- "$staging"' EXIT
 "$setup" "$checkout" "$staging/workspace"
+if [[ "$(<"$staging/workspace/source-revisions.tsv")" != "$revisions" ]]; then
+    echo "The synced kernel revisions changed during workspace preparation. Retry the build." >&2
+    exit 1
+fi
 previous=
 if [[ -d "$workspace" ]]; then
     previous=$(mktemp -d "$output/previous-workspace.XXXXXXXX")

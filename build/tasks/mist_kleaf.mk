@@ -12,9 +12,14 @@ _mist_kleaf_workspace := $(MIST_INLINE_ROOT)/workspace.ready
 _mist_kleaf_source_groups := common msm-kernel other
 _mist_kleaf_sources := $(foreach group,$(_mist_kleaf_source_groups),$(MIST_INLINE_ROOT)/$(group).source-stamp)
 
-_mist_kleaf_sync_files := $(if $(MIST_KLEAF_SOURCE),,$(wildcard \
-    $(MIST_KLEAF_CHECKOUT)/mist-manifest-files/kernel/default.xml \
-    $(MIST_KLEAF_CHECKOUT)/mist-manifest-files/prepare-kleaf.sh))
+ifeq ($(strip $(MIST_KLEAF_SOURCE)),)
+_mist_kleaf_setup := $(MIST_KLEAF_CHECKOUT)/mist-manifest-files/prepare-kleaf.sh
+_mist_kleaf_sync_files := $(wildcard $(_mist_kleaf_setup) \
+    $(MIST_KLEAF_CHECKOUT)/mist-manifest-files/kernel/default.xml)
+ifneq ($(wildcard $(_mist_kleaf_setup)),)
+_mist_kleaf_sync_files += $(shell /bin/bash $(_mist_kleaf_setup) "$(MIST_KLEAF_CHECKOUT)" --git-deps)
+endif
+endif
 
 $(_mist_kleaf_workspace): PRIVATE_ROOT := $(abspath $(MIST_INLINE_ROOT))
 $(_mist_kleaf_workspace): PRIVATE_SEED := $(if $(MIST_KLEAF_SOURCE),$(abspath $(MIST_KLEAF_SOURCE)))
