@@ -3,8 +3,9 @@ MIST_INLINE_DIR := $(DEVICE_PATH)/kleaf
 MIST_INLINE_LAYOUT := $(MIST_INLINE_DIR)/layout
 MIST_INLINE_ROOT := $(OUT_DIR)/mist-inline-kleaf
 MIST_KERNEL_INPUTS := $(MIST_INLINE_ROOT)/inputs
-# Local source workspace seed. After initialization edits go in
-# $(MIST_INLINE_ROOT)/workspace, which retains the incremental Kleaf state.
+# Repo sync checks out the kernel sources separately from the editable
+# Kleaf build workspace. Keep the explicit seed option for local bring-up.
+MIST_KLEAF_CHECKOUT ?= kernel/xiaomi/mist-kleaf
 -include $(OUT_DIR)/mist-inline-kleaf-source.mk
 
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(addprefix $(MIST_KERNEL_INPUTS)/modules/vendor_boot/,$(strip $(file <$(MIST_INLINE_LAYOUT)/vendor_boot/modules.list)))
