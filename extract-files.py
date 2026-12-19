@@ -43,6 +43,16 @@ blob_fixups = {
         r"(Idx=\"0x3\" Node=\")/sys/module/msm_performance/events/cpu_hotplug",
         r"\g<1>/sys/kernel/msm_performance/events/cpu_hotplug",
     ),
+    # These perflock resources have no matching node on Mist's source kernel.
+    "vendor/etc/perf/targetresourceconfigs.xml": blob_fixup().regex_replace(
+        r'(<Config MajorValue="0x3" MinorValue="0x1A"|'
+        r'<Config MajorValue="0x5" MinorValue="(?:0xF|0x10)")'
+        r' Node="/sys/devices/system/cpu/[^"]+/walt/[^"]+" />',
+        r'\g<1> Supported="no" />',
+    ).regex_replace(
+        r'(?m)^(        <Config MajorValue="0xB" MinorValue="0x3" Supported="no" />)$',
+        r'\g<1>\n        <Config MajorValue="0xB" MinorValue="0x4" Supported="no" />',
+    ),
     # The optional MIUI camera VM tuning script has no Lineage init domain.
     "vendor/etc/init/vendor.qti.camera.provider-service_64.rc": blob_fixup().regex_replace(
         r"(?m)^on property:vendor\.camera\.vm\.status=\*\n"
