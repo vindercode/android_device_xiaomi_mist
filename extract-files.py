@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 import re
+import shutil
 import sys
 from pathlib import Path
 from struct import unpack_from
@@ -533,7 +534,17 @@ blob_fixups = {
 }
 
 
-module = ExtractUtilsModule(
+class MistModule(ExtractUtilsModule):
+    def write_makefiles(self, legacy, extract_factory):
+        super().write_makefiles(legacy, extract_factory)
+        # extract-utils cleans the vendor tree, including the header plugin.
+        soong = Path(self.vendor_path) / "soong"
+        soong.mkdir(exist_ok=True)
+        for name in ("Android.bp", "kernel_headers.go"):
+            shutil.copyfile(Path(__file__).parent / "soong" / f"{name}.in", soong / name)
+
+
+module = MistModule(
     "mist",
     "xiaomi",
     blob_fixups=blob_fixups,

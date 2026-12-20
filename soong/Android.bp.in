@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+
+bootstrap_go_package {
+    name: "soong-mist-kernel-headers",
+    pkgPath: "mist/soong/kernelheaders",
+    deps: ["soong-android"],
+    srcs: ["kernel_headers.go"],
+    pluginFor: ["soong_build"],
+}
