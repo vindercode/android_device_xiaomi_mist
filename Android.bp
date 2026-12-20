@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 VinderCode
 // SPDX-License-Identifier: Apache-2.0
 
 cc_library_static {
@@ -20,14 +21,14 @@ sh_binary {
 }
 
 sh_binary {
-    name: "mist-poweroff-charge",
-    src: "init/mist-poweroff-charge.sh",
+    name: "mist-modem-config",
+    src: "init/mist-modem-config.sh",
     vendor: true,
 }
 
 sh_binary {
-    name: "mist-modem-config",
-    src: "init/mist-modem-config.sh",
+    name: "mist-poweroff-charge",
+    src: "init/mist-poweroff-charge.sh",
     vendor: true,
 }
 

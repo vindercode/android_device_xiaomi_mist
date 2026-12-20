@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 VinderCode -->
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <resources>
     <!-- Preserve the prompt typography and clear the gesture bar on Mist. -->

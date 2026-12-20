@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 VinderCode
 # SPDX-License-Identifier: Apache-2.0
 
 LOCAL_PATH := device/xiaomi/mist
@@ -22,11 +23,11 @@ PRODUCT_PACKAGES += \
     MistFrameworkOverlay \
     MistSettingsOverlay \
     MistSystemUIOverlay \
+    MistTelephonyOverlay \
+    MistWifiOverlay \
     mist-fingerprint-lifecycle \
     mist_display_param_init \
     qtiaudiohalvendorextn \
-    MistWifiOverlay \
-    MistTelephonyOverlay \
     NfcNci \
     Tag \
     android.hardware.boot-service.qti \
@@ -136,8 +137,8 @@ PRODUCT_COPY_FILES += \
     external/wireless-regdb/regulatory.db.p7s:$(TARGET_COPY_OUT_VENDOR)/firmware/regulatory.db.p7s \
     vendor/xiaomi/mist/proprietary/vendor/etc/init/hw/init.qcom.usb.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.qcom.usb.rc \
     $(LOCAL_PATH)/init/init.qcom.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.qcom.rc \
-    $(LOCAL_PATH)/init/charger_fw_fstab.qti:$(TARGET_COPY_OUT_VENDOR)/etc/charger_fw_fstab.qti \
     $(LOCAL_PATH)/init/ueventd.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc \
+    $(LOCAL_PATH)/init/charger_fw_fstab.qti:$(TARGET_COPY_OUT_VENDOR)/etc/charger_fw_fstab.qti \
     $(LOCAL_PATH)/init/fstab.qcom:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.qcom \
     $(LOCAL_PATH)/init/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom \
     $(LOCAL_PATH)/init/init.recovery.qcom.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.qcom.rc \

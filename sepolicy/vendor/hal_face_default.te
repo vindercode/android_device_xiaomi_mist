@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 VinderCode
+# SPDX-License-Identifier: Apache-2.0
+
 # Mist's face HAL uses the vendor NDK camera service for enrollment frames.
 allow hal_face_default fwk_camera_service:service_manager find;
 get_prop(hal_face_default, camera_config_prop)

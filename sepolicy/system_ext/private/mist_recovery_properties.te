@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 VinderCode
 # SPDX-License-Identifier: Apache-2.0
 
 system_internal_prop(mist_cache_mount_time_prop)

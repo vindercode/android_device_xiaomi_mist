@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 VinderCode
+# SPDX-License-Identifier: Apache-2.0
+
 type vendor_mist_ab_firmware_block_device, dev_type;
 
 # Qualcomm boot control finds slot partitions and edits their GPT attributes.

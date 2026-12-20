@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 VinderCode
 # SPDX-License-Identifier: Apache-2.0
 
 allow vendor_modprobe block_device:dir search;

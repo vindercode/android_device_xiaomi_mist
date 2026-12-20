@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 VinderCode
+# SPDX-License-Identifier: Apache-2.0
+
 # Stock recovery mounts the active modem partition read-only to load LPASS.
 # Keep permissions limited to its firmware mount and the observed control nodes.
 recovery_only(`
