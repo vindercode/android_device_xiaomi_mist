@@ -6,6 +6,7 @@ from pathlib import Path
 
 from extract_utils.fixups_blob import blob_fixup
 
+from firmware_fixups import keep_firmware_descriptors
 from ims_compat import patch_ims_apk
 from library_fixups import library_fixups
 from perf_fixups import strip_fingerprint_storage_boost, strip_unavailable_perf_resources
@@ -17,6 +18,7 @@ def fix_ims_apk(_context, _file, file_path, *, tmp_dir=None):
 
 
 blob_fixups = {
+    "vbmeta.img": blob_fixup().call(keep_firmware_descriptors, need_tmp_dir=False),
     tuple(vintf_fragments): blob_fixup().call(
         extract_vintf_fragment, need_tmp_dir=False,
     ),

@@ -42,5 +42,14 @@ module = MistModule(
     ],
 )
 
+# Extract only the descriptors. Never add the stock vbmeta partition to the OTA.
+module.proprietary_files.append(
+    ProprietaryFile(
+        module.proprietary_file_path("proprietary-firmware.txt"),
+        vendor_rel_sub_path="firmware",
+        kind=ProprietaryFileType.FIRMWARE,
+    )
+)
+
 if __name__ == "__main__":
     ExtractUtils.device(module).run()
