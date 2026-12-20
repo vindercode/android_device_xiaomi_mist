@@ -4,7 +4,7 @@ cc_library_static {
     name: "librecovery_ui_mist",
     defaults: ["recovery_defaults"],
     recovery_available: true,
-    srcs: ["recovery/mist_device.cpp"],
+    srcs: ["init/mist_device.cpp"],
     header_libs: ["libcutils_headers"],
     shared_libs: [
         "libbase",
@@ -15,13 +15,13 @@ cc_library_static {
 
 sh_binary {
     name: "mist-load-modules",
-    src: "rootdir/mist-load-modules.sh",
+    src: "init/mist-load-modules.sh",
     vendor: true,
 }
 
 sh_binary {
     name: "mist-modem-config",
-    src: "rootdir/mist-modem-config.sh",
+    src: "init/mist-modem-config.sh",
     vendor: true,
 }
 
@@ -94,9 +94,9 @@ java_library {
 
 cc_binary {
     name: "mist_display_param_init",
-    srcs: ["rootdir/mist_display_param_init.cpp"],
+    srcs: ["init/mist_display_param_init.cpp"],
     shared_libs: ["libbase", "liblog"],
-    init_rc: ["rootdir/init.mist-display-param.rc"],
+    init_rc: ["init/init.mist-display-param.rc"],
     vendor: true,
 }
 
