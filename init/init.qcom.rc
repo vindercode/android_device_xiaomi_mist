@@ -156,3 +156,6 @@ service ssgqmigd /vendor/bin/ssgqmigd
 on property:sys.shutdown.requested=*
     stop cnss-daemon
     stop vendor.per_proxy
+
+on shutdown && property:sys.shutdown.requested=0userrequested
+    exec -- /vendor/bin/mist-poweroff-charge

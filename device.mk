@@ -52,6 +52,7 @@ PRODUCT_PACKAGES += \
     libwifi-hal-ctrl \
     mist-load-modules \
     mist-modem-config \
+    mist-poweroff-charge \
     mist_mixer_paths_ravelin_qrd \
     mist_pal_resource_config \
     mist_audio_effects_config \

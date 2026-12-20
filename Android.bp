@@ -20,6 +20,12 @@ sh_binary {
 }
 
 sh_binary {
+    name: "mist-poweroff-charge",
+    src: "init/mist-poweroff-charge.sh",
+    vendor: true,
+}
+
+sh_binary {
     name: "mist-modem-config",
     src: "init/mist-modem-config.sh",
     vendor: true,
