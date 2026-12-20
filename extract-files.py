@@ -130,7 +130,8 @@ blob_fixups = {
         r' Node="/sys/devices/system/cpu/[^"]+/walt/[^"]+" />',
         r'\g<1> Supported="no" />',
     ).regex_replace(
-        r'(?m)^(        <Config MajorValue="0xB" MinorValue="0x3" Supported="no" />)$',
+        r'(?m)^(        <Config MajorValue="0xB" MinorValue="0x3" Supported="no" />)$'
+        r'(?!\n        <Config MajorValue="0xB" MinorValue="0x4" )',
         r'\g<1>\n        <Config MajorValue="0xB" MinorValue="0x4" Supported="no" />',
     ),
     # The optional MIUI camera VM tuning script has no Lineage init domain.
