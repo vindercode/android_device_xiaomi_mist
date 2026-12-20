@@ -1,4 +1,5 @@
 #!/vendor/bin/sh
+# SPDX-FileCopyrightText: 2026 VinderCode
 # SPDX-License-Identifier: Apache-2.0
 
 load_modules() {

@@ -1,117 +1,137 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-FileCopyrightText: 2026 VinderCode
 # SPDX-License-Identifier: Apache-2.0
+#
 
 DEVICE_PATH := device/xiaomi/mist
 
+# A/B
+AB_OTA_UPDATER := true
+AB_OTA_PARTITIONS += boot dtbo init_boot odm product recovery system \
+    system_dlkm system_ext vbmeta vbmeta_system vendor vendor_boot vendor_dlkm
+
+# Architecture
 TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-2a-dotprod
 TARGET_CPU_ABI := arm64-v8a
 TARGET_CPU_VARIANT := generic
 TARGET_CPU_VARIANT_RUNTIME := kryo300
 
-TARGET_BOARD_PLATFORM := parrot
+# Audio
+TARGET_PROVIDES_AUDIO_HAL := true
+
+# Bootloader
 TARGET_BOOTLOADER_BOARD_NAME := parrot
 TARGET_NO_BOOTLOADER := true
-TARGET_SCREEN_DENSITY := 400
-BOARD_USES_QCOM_HARDWARE := true
-BOARD_SHIPPING_API_LEVEL := 202404
-VENDOR_SECURITY_PATCH := 2026-05-05
-TARGET_PROVIDES_AUDIO_HAL := true
-# Use the mist Qualcomm prebuilts and the matching stock VINTF fragments.
-# Qualcomm consumers resolve libdisplayconfig.qti through this namespace.
-QCOM_SOONG_NAMESPACE := vendor/xiaomi/mist
-USE_DEVICE_SPECIFIC_DATA_IPA_CFG_MGR := true
-BOARD_WLAN_DEVICE := qcwcn
-BOARD_HOSTAPD_DRIVER := NL80211
-BOARD_HOSTAPD_PRIVATE_LIB := lib_driver_cmd_qcwcn
-BOARD_WPA_SUPPLICANT_DRIVER := NL80211
-BOARD_WPA_SUPPLICANT_PRIVATE_LIB := lib_driver_cmd_qcwcn
-WPA_SUPPLICANT_VERSION := VER_0_8_X
-WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
-WIFI_FEATURE_HOSTAPD_11AX := true
-WIFI_FEATURE_SUPPLICANT_11AX := true
 
-# Stock uses a kernel-only boot image, a separate init_boot and dedicated recovery.
-BOARD_USES_GENERIC_KERNEL_IMAGE := true
-BOARD_USES_FULL_RECOVERY_IMAGE := true
-BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE := true
-BOARD_RAMDISK_USE_LZ4 := true
+# Boot
 BOARD_BOOT_HEADER_VERSION := 4
+BOARD_RAMDISK_USE_LZ4 := true
+BOARD_MKBOOTIMG_ARGS := --header_version $(BOARD_BOOT_HEADER_VERSION) \
+    --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 \
+    --tags_offset 0x00000100 --dtb_offset 0x01f00000
+
+# Display
+TARGET_SCREEN_DENSITY := 400
+
+# DTB / DTBO
+BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+BOARD_KERNEL_SEPARATED_DTBO := true
+BOARD_DTBO_CFG := $(DEVICE_PATH)/dtbo.cfg
+TARGET_NEEDS_DTBOIMAGE := true
+TARGET_DTB_LIST_WILDCARD := \
+    vendor/mist/parrot-4gb \
+    vendor/mist/parrot-sg \
+    vendor/mist/parrot \
+    vendor/mist/parrotp-sg \
+    vendor/mist/parrotp \
+    vendor/mist/ravelin-4gb \
+    vendor/mist/ravelin-sg \
+    vendor/mist/ravelin \
+    vendor/mist/ravelinp-4gb \
+    vendor/mist/ravelinp-sg \
+    vendor/mist/ravelinp
+
+# Filesystem
+TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/config.fs
+BOARD_ROOT_EXTRA_SYMLINKS += \
+    /vendor/firmware_mnt:/firmware \
+    /vendor/bt_firmware:/bt_firmware \
+    /vendor/dsp:/dsp
+
+# Init Boot
 BOARD_INIT_BOOT_HEADER_VERSION := 4
-BOARD_KERNEL_BASE := 0x00000000
-BOARD_KERNEL_PAGESIZE := 4096
-BOARD_KERNEL_CMDLINE := video=vfb:640x400,bpp=32,memsize=3072000 android_arch_task_struct_size=1024 erofs.reserved_pages=64
+BOARD_MKBOOTIMG_INIT_ARGS := --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
+
+# Kernel
 BOARD_BOOTCONFIG := \
     androidboot.hardware=qcom \
     androidboot.memcg=1 \
     androidboot.usbcontroller=a600000.dwc3 \
     androidboot.load_modules_parallel=true \
     androidboot.hypervisor.protected_vm.supported=true
-BOARD_MKBOOTIMG_ARGS := --header_version $(BOARD_BOOT_HEADER_VERSION) \
-    --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 \
-    --tags_offset 0x00000100 --dtb_offset 0x01f00000
-BOARD_MKBOOTIMG_INIT_ARGS := --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
-BOARD_RECOVERY_MKBOOTIMG_ARGS := --header_version $(BOARD_BOOT_HEADER_VERSION)
-BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+
+BOARD_KERNEL_CMDLINE := video=vfb:640x400,bpp=32,memsize=3072000 android_arch_task_struct_size=1024 erofs.reserved_pages=64
+
+BOARD_USES_GENERIC_KERNEL_IMAGE := true
+BOARD_KERNEL_BASE := 0x00000000
+BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_IMAGE_NAME := Image
 TARGET_KERNEL_VERSION := 6.6
-# Inline mode generates the kernel bundle on demand from the Lineage graph.
-MIST_KERNEL_VARIANT ?= inline
-ifeq ($(MIST_KERNEL_VARIANT),inline)
-include $(DEVICE_PATH)/kleaf/board.mk
-else ifeq ($(MIST_KERNEL_VARIANT),source)
-MIST_KERNEL_INPUTS := $(OUT_DIR)/mist-source-kernel/inputs
-else ifeq ($(MIST_KERNEL_VARIANT),stock)
-MIST_KERNEL_INPUTS := kernel/xiaomi/mist/prebuilts
-else
-$(error Unknown Mist kernel variant '$(MIST_KERNEL_VARIANT)'; expected inline, source or stock)
-endif
 
-ifneq ($(MIST_KERNEL_VARIANT),inline)
-BOARD_PREBUILT_DTBIMAGE_DIR := $(MIST_KERNEL_INPUTS)/dtbs
-endif
-BOARD_PREBUILT_DTBOIMAGE := $(MIST_KERNEL_INPUTS)/dtbo.img
-TARGET_KERNEL_SOURCE :=
-TARGET_PREBUILT_KERNEL := $(MIST_KERNEL_INPUTS)/Image
-$(call soong_config_set_bool,mist_kernel,use_prebuilt_headers,true)
+TARGET_KERNEL_SOURCE := kernel/xiaomi/sm8750
+TARGET_KERNEL_ADDITIONAL_FLAGS := CONFIG_MIST_DTB=y
+TARGET_KERNEL_CONFIG := \
+    gki_defconfig \
+    vendor/parrot_perf.config \
+    vendor/xiaomi/mist.config
 
-MIST_VENDOR_RAMDISK_MODULES := $(MIST_KERNEL_INPUTS)/modules/vendor_boot
-MIST_VENDOR_MODULES := $(MIST_KERNEL_INPUTS)/modules/vendor_dlkm
-MIST_SYSTEM_MODULES := $(MIST_KERNEL_INPUTS)/modules/system_dlkm
+# Kernel modules
+BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load.system_dlkm))
+BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(DEVICE_PATH)/modules.blocklist
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load))
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE)
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load.boot))
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load.recovery))
+BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD)
+SYSTEM_KERNEL_MODULES := $(BOARD_SYSTEM_KERNEL_MODULES_LOAD)
 
-ifeq ($(MIST_KERNEL_VARIANT),source)
-MIST_KERNEL_REQUIRED_INPUTS := \
-    $(TARGET_PREBUILT_KERNEL) $(BOARD_PREBUILT_DTBOIMAGE) \
-    $(MIST_VENDOR_RAMDISK_MODULES)/modules.load \
-    $(MIST_VENDOR_RAMDISK_MODULES)/modules.load.recovery \
-    $(MIST_VENDOR_RAMDISK_MODULES)/modules.blocklist \
-    $(MIST_VENDOR_MODULES)/modules.load $(MIST_VENDOR_MODULES)/modules.blocklist \
-    $(MIST_SYSTEM_MODULES)/modules.load
-MIST_KERNEL_MISSING_INPUTS := $(filter-out $(wildcard $(MIST_KERNEL_REQUIRED_INPUTS)),$(MIST_KERNEL_REQUIRED_INPUTS))
-ifneq ($(strip $(MIST_KERNEL_MISSING_INPUTS)),)
-$(error Incomplete Mist Kleaf inputs: $(MIST_KERNEL_MISSING_INPUTS))
-endif
-ifeq ($(wildcard $(BOARD_PREBUILT_DTBIMAGE_DIR)/*.dtb),)
-$(error Missing Mist Kleaf DTB files in $(BOARD_PREBUILT_DTBIMAGE_DIR))
-endif
-endif
-BOARD_DO_NOT_STRIP_VENDOR_RAMDISK_MODULES := true
-BOARD_DO_NOT_STRIP_VENDOR_MODULES := true
-ifneq ($(MIST_KERNEL_VARIANT),inline)
-# Kati expands these values in eval-generated rules, so remove file newlines
-# while preserving the stock order of the module names.
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(wildcard $(MIST_VENDOR_RAMDISK_MODULES)/*.ko)
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(file <$(MIST_VENDOR_RAMDISK_MODULES)/modules.load))
-BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(file <$(MIST_VENDOR_RAMDISK_MODULES)/modules.load.recovery))
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(MIST_VENDOR_RAMDISK_MODULES)/modules.blocklist
-BOARD_VENDOR_KERNEL_MODULES := $(wildcard $(MIST_VENDOR_MODULES)/*.ko)
-# Adrastea binds to ICNSS2. Keep the unused CNSS2 module out of auto-load.
-BOARD_VENDOR_KERNEL_MODULES_LOAD := $(filter-out cnss2.ko,$(strip $(file <$(MIST_VENDOR_MODULES)/modules.load)))
-BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(MIST_VENDOR_MODULES)/modules.blocklist
-BOARD_SYSTEM_KERNEL_MODULES := $(wildcard $(MIST_SYSTEM_MODULES)/*.ko)
-BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(file <$(MIST_SYSTEM_MODULES)/modules.load))
-endif
+TARGET_KERNEL_EXT_MODULE_ROOT := kernel/xiaomi/sm8750-modules
+TARGET_KERNEL_EXT_MODULES := \
+    qcom/opensource/mmrm-driver \
+    qcom/opensource/mm-drivers/hw_fence \
+    qcom/opensource/mm-drivers/msm_ext_display \
+    qcom/opensource/mm-drivers/sync_fence \
+    qcom/opensource/audio-kernel \
+    qcom/opensource/securemsm-kernel \
+    qcom/opensource/synx-kernel \
+    qcom/opensource/camera-kernel \
+    qcom/opensource/data-kernel/drivers/smem-mailbox \
+    qcom/opensource/datarmnet-ext/mem \
+    qcom/opensource/dataipa/drivers/platform/msm \
+    qcom/opensource/datarmnet/core \
+    qcom/opensource/datarmnet-ext/aps \
+    qcom/opensource/datarmnet-ext/offload \
+    qcom/opensource/datarmnet-ext/perf \
+    qcom/opensource/datarmnet-ext/perf_tether \
+    qcom/opensource/datarmnet-ext/sch \
+    qcom/opensource/datarmnet-ext/shs \
+    qcom/opensource/datarmnet-ext/wlan \
+    qcom/opensource/display-drivers/msm \
+    qcom/opensource/dsp-kernel \
+    qcom/opensource/graphics-kernel \
+    qcom/opensource/video-driver \
+    qcom/opensource/wlan/platform \
+    qcom/opensource/wlan/qcacld-3.0/.adrastea \
+    qcom/opensource/bt-kernel \
+    nxp/opensource/driver \
+    xiaomi/mist:kbuild
 
-# A/B physical partition lengths and logical group limits from the active device.
+# Metadata
+BOARD_USES_METADATA_PARTITION := true
+
+# Partitions
 BOARD_BOOTIMAGE_PARTITION_SIZE := 100663296
 BOARD_VENDOR_BOOTIMAGE_PARTITION_SIZE := 100663296
 BOARD_INIT_BOOT_IMAGE_PARTITION_SIZE := 8388608
@@ -131,10 +151,6 @@ BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_EROFS_COMPRESSOR := lz4hc,9
 BOARD_EROFS_SHARE_DUP_BLOCKS := true
-BOARD_ROOT_EXTRA_SYMLINKS += \
-    /vendor/firmware_mnt:/firmware \
-    /vendor/bt_firmware:/bt_firmware \
-    /vendor/dsp:/dsp
 TARGET_COPY_OUT_ODM := odm
 TARGET_COPY_OUT_PRODUCT := product
 TARGET_COPY_OUT_SYSTEM_EXT := system_ext
@@ -142,14 +158,38 @@ TARGET_COPY_OUT_VENDOR := vendor
 TARGET_COPY_OUT_SYSTEM_DLKM := system_dlkm
 TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
 BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
-BOARD_USES_METADATA_PARTITION := true
-TARGET_USERIMAGES_USE_F2FS := true
+
+# Platform
+BOARD_USES_QCOM_HARDWARE := true
+BOARD_SHIPPING_API_LEVEL := 202404
+QCOM_SOONG_NAMESPACE := vendor/xiaomi/mist
+TARGET_BOARD_PLATFORM := parrot
+USE_DEVICE_SPECIFIC_DATA_IPA_CFG_MGR := true
+
+# Properties
+TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
+
+# Recovery
+BOARD_USES_FULL_RECOVERY_IMAGE := true
+BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE := true
+BOARD_RECOVERY_MKBOOTIMG_ARGS := --header_version $(BOARD_BOOT_HEADER_VERSION)
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/init/recovery.fstab
+TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
+TARGET_RECOVERY_DENSITY := hdpi
+TARGET_RECOVERY_UI_LIB := librecovery_ui_mist
+$(call soong_config_set_bool,QTI_GPT_UTILS,USE_BSG_FRAMEWORK,true)
 TARGET_USERIMAGES_USE_EXT4 := true
+TARGET_USERIMAGES_USE_F2FS := true
 
-AB_OTA_UPDATER := true
-AB_OTA_PARTITIONS += boot dtbo init_boot odm product recovery system \
-    system_dlkm system_ext vbmeta vbmeta_system vendor vendor_boot vendor_dlkm
+# Security
+VENDOR_SECURITY_PATCH := 2026-05-05
 
+# SEPolicy
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/system_ext/private
+include device/qcom/sepolicy_vndr/SEPolicy.mk
+
+# Verified Boot
 BOARD_AVB_ENABLE := true
 BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --include_descriptors_from_image vendor/xiaomi/mist/firmware/vbmeta.img
 MIST_AVB_DEVELOPMENT_KEY := external/avb/test/data/testkey_rsa2048.pem
@@ -169,19 +209,8 @@ BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := $(MIST_AVB_DEVELOPMENT_KEY)
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
 
-TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/init/recovery.fstab
-TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
-TARGET_RECOVERY_DENSITY := hdpi
-TARGET_RECOVERY_UI_LIB := librecovery_ui_mist
-$(call soong_config_set_bool,QTI_GPT_UTILS,USE_BSG_FRAMEWORK,true)
-
-BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/system_ext/private
-include device/qcom/sepolicy_vndr/SEPolicy.mk
-
+# VINTF
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/vintf/compatibility_matrix.xml
-
-# Merge stock HAL fragments whose filenames are also used by platform modules.
 MIST_VENDOR_MANIFESTS := vendor/xiaomi/mist/proprietary/vendor/etc/vintf/manifest
 DEVICE_MANIFEST_FILE := \
     $(DEVICE_PATH)/vintf/manifest.xml \
@@ -199,7 +228,16 @@ ifneq (,$(filter eng userdebug,$(TARGET_BUILD_VARIANT)))
 DEVICE_MANIFEST_FILE += $(MIST_VENDOR_MANIFESTS)/vendor.qti.diag.hal.service.xml
 endif
 ODM_MANIFEST_FILES := vendor/xiaomi/mist/proprietary/odm/etc/vintf/manifest_hcesim_dsds.xml
-TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/config.fs
-TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
+
+# WiFi
+BOARD_WLAN_DEVICE := qcwcn
+BOARD_HOSTAPD_DRIVER := NL80211
+BOARD_HOSTAPD_PRIVATE_LIB := lib_driver_cmd_qcwcn
+BOARD_WPA_SUPPLICANT_DRIVER := NL80211
+BOARD_WPA_SUPPLICANT_PRIVATE_LIB := lib_driver_cmd_qcwcn
+WPA_SUPPLICANT_VERSION := VER_0_8_X
+WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
+WIFI_FEATURE_HOSTAPD_11AX := true
+WIFI_FEATURE_SUPPLICANT_11AX := true
 
 include vendor/xiaomi/mist/BoardConfigVendor.mk

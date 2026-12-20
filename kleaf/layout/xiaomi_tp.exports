@@ -1,5 +1,0 @@
-cdev_tevent_alloc miev EXPORT_SYMBOL_GPL
-cdev_tevent_add_int miev EXPORT_SYMBOL_GPL
-cdev_tevent_add_str miev EXPORT_SYMBOL_GPL
-cdev_tevent_write miev EXPORT_SYMBOL_GPL
-cdev_tevent_destroy miev EXPORT_SYMBOL_GPL
