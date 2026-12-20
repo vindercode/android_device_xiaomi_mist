@@ -1,4 +1,4 @@
-# HyperOS 4 full OTA 17OS4.0.261119.210009701.QCPEGL.S
+# All blobs are from Redmi/mist/mist:17/CP2A.260605.016/17OS4.0.261119.210009701.QCPEGL.S:user/release-keys unless otherwise noted.
 
 # Service executables
 odm/bin/hw/android.hardware.weaver
@@ -406,7 +406,6 @@ vendor/lib64/libcdsp_default_listener.so
 vendor/lib64/libcdsprpc.so
 vendor/lib64/libchilog.so
 vendor/lib64/libcneapiclient.so
-vendor/lib64/libcodec2_hidl_plugin.so;EXTRACT_ONLY
 vendor/lib64/libcolor-default.so
 vendor/lib64/libcolortempmode.so
 vendor/lib64/libcom.qti.chinodeutils.so
@@ -523,7 +522,6 @@ vendor/lib64/libmisight.so
 vendor/lib64/libmmcamera_mfnr.so
 vendor/lib64/libmorpho_HdrChecker.so
 vendor/lib64/libmpbase.so
-vendor/lib64/libnbaio_mono.so;EXTRACT_ONLY
 vendor/lib64/libnetfilter_conntrack.so
 vendor/lib64/libnfnetlink.so
 vendor/lib64/libnicm.so
@@ -1254,7 +1252,6 @@ odm/etc/mdss_dsi_p19_38_0e_0a_p11_video_dphy_mi.xml
 odm/etc/mdss_dsi_p19_38_0e_0a_p20_video_dphy_mi.xml
 odm/etc/mdss_dsi_p19_38_0e_0a_video_dphy_mi.xml
 odm/etc/vintf/manifest.xml:odm/etc/vintf/manifest_hcesim_dsds.xml;EXTRACT_ONLY
-system_ext/app/ImsDataChannelService/ImsDataChannelService.apk
 system_ext/etc/permissions/qcrilhook.xml
 system_ext/etc/permissions/telephony_system-ext_privapp-permissions-qti.xml
 system_ext/etc/permissions/vendor.qti.ims.rcsservice.xml
@@ -1263,8 +1260,6 @@ system_ext/etc/permissions/vendor.qti.imsdcservice.xml
 system_ext/framework/qcrilhook.jar
 system_ext/framework/vendor.qti.ims.datachannelservice-V3-java.jar
 system_ext/framework/vendor.qti.imsdatachannel.jar
-system_ext/priv-app/QtiTelephony/QtiTelephony.apk
-system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk
 vendor/etc/HapticsPolicy.xml
 vendor/etc/IPACM_Filter_cfg.xml
 vendor/etc/IPACM_cfg.xml
@@ -1957,15 +1952,22 @@ vendor/lib64/rfs/dsp/libsw2dlut_dsp_skel.so
 vendor/lib64/vendor.qti.hardware.mwqemadapteraidlservice-V1-ndk.so
 
 # Qualcomm CA certificate service
-vendor/app/CACertService/CACertService.apk;REQUIRED=libjnihelper
 vendor/etc/sysconfig/cacert-oem-defined-uids.xml
 vendor/etc/vintf/manifest/cacert-saidl.xml
 vendor/lib64/libjnihelper.so
 
+# HyperOS 4 originals replaced during the Lineage build
+system_ext/app/ImsDataChannelService/ImsDataChannelService.apk|7c198477a2a1d4b319bc18e142135bb2a0059d69
+system_ext/priv-app/QtiTelephony/QtiTelephony.apk|1ac49bcc5cb6c5133db66dd51640de631873a0f2
+system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk|4a25c21a6a9f5ab39e750754e186c0562b9a20e0
+vendor/app/CACertService/CACertService.apk;REQUIRED=libjnihelper|9f5f0bf844b8b71c3ff0c5706cdf704137d546ab
+vendor/lib64/libcodec2_hidl_plugin.so;EXTRACT_ONLY|7a984cad69c5d076e406a41d7b4eab110e9a9512
+vendor/lib64/libnbaio_mono.so;EXTRACT_ONLY|f298a2f8a4c92cfdab53d9c8c2be5e2ca68e916b
+
 ## QTEE listener - from Redmi/sky/sky:14/UKQ1.230917.001/V816.0.4.0.UMWINXM:user/release-keys
 vendor/lib64/libQTEEConnector_listener.so|041952f93b2c31d96537811f595e18a49e2e64b5
 
-# HyperOS 3 call audio bridge
+## HyperOS 3 call audio bridge - from Redmi/mist/mist:16/BP2A.250605.031.A3/OS3.0.304.0.WPUMIXM:user/release-keys
 system_ext/app/QtiTelephonyService/QtiTelephonyService.apk;REQUIRED=qti-telephony-hidl-wrapper|ad2570452f66f8ece65544db77d2f697293645c4
 
 # IMS JNI and CamX runtime libraries
