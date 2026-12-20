@@ -13,6 +13,8 @@ def patch_ims_apk(apk_path: Path) -> None:
     with tempfile.TemporaryDirectory(dir=apk_path.parent) as tmp:
         patched_apk = Path(tmp) / apk_path.name
         with ZipFile(apk_path) as original, ZipFile(patched_apk, 'w') as patched:
+            if original.namelist().count('classes.dex') != 1:
+                raise ValueError('Expected one primary dex in the Mist IMS APK')
             for entry in original.infolist():
                 # Soong signs this APK with the ROM platform certificate.
                 if entry.filename.startswith('META-INF/') and entry.filename.endswith(
@@ -28,7 +30,11 @@ def patch_ims_apk(apk_path: Path) -> None:
 
 
 def patch_dex(content: bytes) -> bytes:
-    if hashlib.sha1(content).hexdigest() != '9d29009602d539bf15aa7e20e26418ffaff8f517':
+    digest = hashlib.sha1(content).hexdigest()
+    if digest == 'eeebee3e1a3d24346b045d02ee81e6bc84c97319':
+        # Already adapted by a previous extraction.
+        return content
+    if digest != '9d29009602d539bf15aa7e20e26418ffaff8f517':
         raise ValueError('Unexpected Mist IMS dex. Recheck the isMiuiRom call sites.')
 
     dex = bytearray(content)
