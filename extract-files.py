@@ -395,7 +395,7 @@ blob_fixups = {
     ),
     # Make the stock service UIDs explicit for Android's init verifier.
     "vendor/etc/init/qms.rc": blob_fixup().regex_replace(
-        r"(?m)^(service vendor\.qms /vendor/bin/qms)$",
+        r"(?m)^(service vendor\.qms /vendor/bin/qms)$(?!\n    user root$)",
         r"\1\n    user root",
     ),
     "vendor/etc/init/fingerprint-odm.rc": blob_fixup().regex_replace(
@@ -404,7 +404,7 @@ blob_fixups = {
     ),
     # Stock creates this directory in the separate ipacm-diag service.
     "vendor/etc/init/ipacm.rc": blob_fixup().regex_replace(
-        r"(?m)^on post-fs-data$",
+        r"(?m)^on post-fs-data$(?!\n    mkdir /data/vendor/ipa 0770 radio radio$)",
         "on post-fs-data\n    mkdir /data/vendor/ipa 0770 radio radio",
     ),
     "vendor/etc/init/init.mi_thermald.rc": blob_fixup().regex_replace(
@@ -412,15 +412,15 @@ blob_fixups = {
         "chmod 0664 /sys/class/thermal/thermal_message/temp_state",
     ),
     "vendor/etc/init/vendor.dpmd.rc": blob_fixup().regex_replace(
-        r"(?m)^(service vendor\.dpmd /vendor/bin/vendor\.dpmd\n    class late_start)$",
+        r"(?m)^(service vendor\.dpmd /vendor/bin/vendor\.dpmd\n    class late_start)$(?!\n    user root$)",
         r"\1\n    user root",
     ),
     "odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc": blob_fixup().regex_replace(
-        r"(?m)^(service touch-kmsg-init-sh [^\n]+\n    class main)$",
+        r"(?m)^(service touch-kmsg-init-sh [^\n]+\n    class main)$(?!\n    user root$)",
         r"\1\n    user root",
     ),
     "vendor/etc/init/vendor.xiaomi.hardware.displayfeature_aidl-service.rc": blob_fixup().regex_replace(
-        r"(?m)^(service svi_on [^\n]+\n    class main)$",
+        r"(?m)^(service svi_on [^\n]+\n    class main)$(?!\n    user root$)",
         r"\1\n    user root",
     ),
     # Both interfaces use the platform template plus their respective stock overlays.
