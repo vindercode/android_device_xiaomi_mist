@@ -341,7 +341,6 @@ vendor/lib64/libMiPhotoFilter.so
 vendor/lib64/libOpenCL.so
 vendor/lib64/libOpenCL_adreno.so
 vendor/lib64/libQSEEComAPI.so
-vendor/lib64/libQTEEConnector_listener.so|041952f93b2c31d96537811f595e18a49e2e64b5
 vendor/lib64/libQTEEConnector_vendor.so
 vendor/lib64/libQcelp13SwCodec.so
 vendor/lib64/libQtiSocket.so
@@ -1962,6 +1961,9 @@ vendor/app/CACertService/CACertService.apk;REQUIRED=libjnihelper
 vendor/etc/sysconfig/cacert-oem-defined-uids.xml
 vendor/etc/vintf/manifest/cacert-saidl.xml
 vendor/lib64/libjnihelper.so
+
+## QTEE listener - from Redmi/sky/sky:14/UKQ1.230917.001/V816.0.4.0.UMWINXM:user/release-keys
+vendor/lib64/libQTEEConnector_listener.so|041952f93b2c31d96537811f595e18a49e2e64b5
 
 # HyperOS 3 call audio bridge
 system_ext/app/QtiTelephonyService/QtiTelephonyService.apk;REQUIRED=qti-telephony-hidl-wrapper|ad2570452f66f8ece65544db77d2f697293645c4

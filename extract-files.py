@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).absolute().parents[3] / "tools/extract-uti
 from extract_utils.fixups_blob import blob_fixup
 from extract_utils.fixups_lib import lib_fixups
 from extract_utils.main import ExtractUtils, ExtractUtilsModule
+from extract_utils.module import PinnedFileProcessResult
 
 from ims_compat import patch_ims_apk
 
@@ -535,6 +536,15 @@ blob_fixups = {
 
 
 class MistModule(ExtractUtilsModule):
+    def process_pinned_file(self, file, file_path, restored):
+        result = super().process_pinned_file(file, file_path, restored)
+        # Allow a stale backup to fall through to the source. Never install a
+        # different listener just because extract-utils only warned about it.
+        if (not restored and file.dst == "vendor/lib64/libQTEEConnector_listener.so"
+                and result != PinnedFileProcessResult.MATCH):
+            raise ValueError("Expected the pinned Sky India QTEE listener")
+        return result
+
     def write_makefiles(self, legacy, extract_factory):
         super().write_makefiles(legacy, extract_factory)
         # extract-utils cleans the vendor tree, including the header plugin.
