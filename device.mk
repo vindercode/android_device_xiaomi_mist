@@ -25,6 +25,7 @@ PRODUCT_PACKAGES += \
     mist-fingerprint-lifecycle \
     mist_display_param_init \
     qtiaudiohalvendorextn \
+    MistWifiOverlay \
     MistTelephonyOverlay \
     NfcNci \
     Tag \
