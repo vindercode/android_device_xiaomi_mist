@@ -9,6 +9,14 @@ on init
     symlink /dev/block/platform/${ro.boot.boot_devices} /dev/block/bootdevice
     setprop sys.usb.controller ${ro.boot.usbcontroller:-a600000.dwc3}
 
+on init && property:ro.boot.mode=charger
+    # Charger mode skips the normal fs and post-fs actions.
+    mount_all /vendor/etc/charger_fw_fstab.qti --early
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/mist-load-modules
+    wait /sys/kernel/boot_adsp/boot 2
+    write /sys/kernel/boot_adsp/boot 1
+    wait /sys/class/power_supply/battery/capacity 10
+
 on fs
     mount_all --early
     # Replace the legacy 23.2 label on the persist root before the ADSP starts.
