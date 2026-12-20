@@ -17,6 +17,9 @@
 
     <bool name="config_showNavigationBar">true</bool>
 
+    <!-- Keep quiet UI effects audible on the Mist speaker. -->
+    <integer name="config_soundEffectVolumeDb">0</integer>
+    <integer name="config_lockSoundVolumeDb">0</integer>
 
     <!-- Use short timed pulses for touch effects when the stock HAL has no predefined effects. -->
     <integer-array name="config_virtualKeyVibePattern">
