@@ -1,5 +1,8 @@
-# SPDX-FileCopyrightText: 2026 VinderCode
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-FileCopyrightText: VinderCode
 # SPDX-License-Identifier: Apache-2.0
+#
 
 type vendor_mist_ab_firmware_block_device, dev_type;
 

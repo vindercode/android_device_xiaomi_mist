@@ -1,5 +1,8 @@
-# SPDX-FileCopyrightText: 2026 VinderCode
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-FileCopyrightText: VinderCode
 # SPDX-License-Identifier: Apache-2.0
+#
 
 allow vendor_modprobe block_device:dir search;
 # cfg80211 creates a keyring and loads its in-kernel regulatory certificates.

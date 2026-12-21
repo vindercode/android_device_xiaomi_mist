@@ -1,6 +1,9 @@
 #!/vendor/bin/sh
-# SPDX-FileCopyrightText: 2026 VinderCode
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-FileCopyrightText: VinderCode
 # SPDX-License-Identifier: Apache-2.0
+#
 
 load_modules() {
     modules_dir="$1"

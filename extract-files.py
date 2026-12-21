@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 VinderCode
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-FileCopyrightText: VinderCode
 # SPDX-License-Identifier: Apache-2.0
+#
 
 import sys
 from pathlib import Path

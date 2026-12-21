@@ -1,5 +1,8 @@
-// SPDX-FileCopyrightText: 2026 VinderCode
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-FileCopyrightText: VinderCode
 // SPDX-License-Identifier: Apache-2.0
+//
 
 #include <android-base/file.h>
 #include <android-base/logging.h>

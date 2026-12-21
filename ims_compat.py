@@ -1,5 +1,9 @@
-# SPDX-FileCopyrightText: 2026 VinderCode
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-FileCopyrightText: VinderCode
 # SPDX-License-Identifier: Apache-2.0
+#
+
 """Adapt the pinned stock IMS APK to the non-MIUI framework."""
 
 import hashlib

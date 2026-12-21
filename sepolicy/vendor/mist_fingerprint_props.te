@@ -1,5 +1,8 @@
-# SPDX-FileCopyrightText: 2026 VinderCode
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-FileCopyrightText: VinderCode
 # SPDX-License-Identifier: Apache-2.0
+#
 
 vendor_internal_prop(vendor_mist_fingerprint_prop)
 set_prop(hal_fingerprint_default, vendor_mist_fingerprint_prop)

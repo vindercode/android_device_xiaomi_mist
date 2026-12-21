@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- SPDX-FileCopyrightText: 2026 VinderCode -->
-<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-FileCopyrightText: VinderCode
+     SPDX-License-Identifier: Apache-2.0
+-->
 <compatibility-matrix version="2.0" type="framework">
     <!-- Stock Mist AIDL declarations verified against the packaged and HyperOS 4 manifests. -->
     <hal format="aidl" optional="true">

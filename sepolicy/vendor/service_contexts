@@ -1,5 +1,8 @@
-# SPDX-FileCopyrightText: 2026 VinderCode
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-FileCopyrightText: VinderCode
 # SPDX-License-Identifier: Apache-2.0
+#
 
 vendor.qti.hardware.radio.qcriNvOpt.IqcriNvOpt/qcrinvopt0    u:object_r:vendor_hal_telephony_service2:s0
 vendor.qti.hardware.radio.qcriNvOpt.IqcriNvOpt/qcrinvopt1    u:object_r:vendor_hal_telephony_service2:s0
