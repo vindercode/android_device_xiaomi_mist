@@ -1,1 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-FileCopyrightText: VinderCode
+# SPDX-License-Identifier: Apache-2.0
+#
+
 /firmware                      -l u:object_r:rootfs:s0
