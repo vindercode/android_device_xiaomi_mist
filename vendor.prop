@@ -10,6 +10,7 @@ ro.vendor.audio.policy.engine.odm=true
 # Display
 vendor.display.disable_excl_rect_partial_fb=1
 vendor.display.disable_offline_rotator=1
+vendor.display.idle_time=0
 
 # DSP
 vendor.fastrpc.disable.cdsprpcd.daemon=1
