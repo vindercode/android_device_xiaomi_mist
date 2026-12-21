@@ -175,10 +175,9 @@ library_fixups = {
     "vendor/lib64/vendor.qti.hardware.display.composer3-V1-ndk_mist.so": private_library_dependencies(
         "android.hardware.graphics.composer3-V3-ndk",
     ),
-    (
-        "vendor/lib64/android.hardware.audio.core.sounddose-V1-ndk_mist.so",
-        "vendor/lib64/hw/libsoundtriggerhal.qti.so",
-    ): private_library_dependencies("android.media.audio.common.types-V2-ndk"),
+    "vendor/lib64/android.hardware.audio.core.sounddose-V1-ndk_mist.so": private_library_dependencies(
+        "android.media.audio.common.types-V2-ndk",
+    ),
     "vendor/lib64/soundfx/libbundleaidl_mist.so": private_library_dependencies(
         "libaudio_aidl_conversion_common_ndk",
     ),
