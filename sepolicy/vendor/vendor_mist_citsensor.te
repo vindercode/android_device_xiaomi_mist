@@ -1,0 +1,33 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-FileCopyrightText: VinderCode
+# SPDX-License-Identifier: Apache-2.0
+#
+
+hal_attribute(mist_citsensor)
+type vendor_mist_citsensor, domain;
+type vendor_mist_citsensor_exec, exec_type, vendor_file_type, file_type;
+type vendor_mist_citsensor_service, hal_service_type, service_manager_type;
+init_daemon_domain(vendor_mist_citsensor)
+binder_use(vendor_mist_citsensor)
+get_prop(vendor_mist_citsensor, vendor_sensors_prop)
+allow vendor_mist_citsensor self:qipcrtr_socket create_socket_perms;
+allowxperm vendor_mist_citsensor self:qipcrtr_socket ioctl { 0xc300-0xc305 };
+hal_server_domain(vendor_mist_citsensor, hal_mist_citsensor)
+hal_attribute_service(hal_mist_citsensor, vendor_mist_citsensor_service)
+hal_client_domain(hal_graphics_composer_default, hal_mist_citsensor)
+hal_client_domain(vendor_mist_citsensor, hal_sensors)
+hal_client_domain(vendor_mist_citsensor, hal_graphics_allocator)
+hal_client_domain(vendor_mist_citsensor, hal_graphics_composer)
+get_prop(vendor_mist_citsensor, boot_status_prop)
+# CIT samples the active panel and reads factory light sensor calibration.
+allow vendor_mist_citsensor vendor_mist_display_device:chr_file { ioctl open read };
+allow vendor_mist_citsensor { mnt_vendor_file vendor_persist_sensors_file vendor_sysfs_graphics }:dir search;
+allow vendor_mist_citsensor { vendor_mist_panel_sysfs vendor_persist_sensors_file vendor_sysfs_graphics }:file { getattr open read };
+allow vendor_mist_citsensor self:capability sys_nice;
+vendor_internal_prop(vendor_mist_sensor_framebuffer_prop)
+set_prop(vendor_mist_citsensor, vendor_mist_sensor_framebuffer_prop)
+get_prop(hal_sensors_default, vendor_mist_sensor_framebuffer_prop)
+binder_call(hal_graphics_composer_default, vendor_mist_citsensor)
+allow vendor_mist_citsensor fwk_sensor_service:service_manager find;
+binder_call(vendor_mist_citsensor, system_server)

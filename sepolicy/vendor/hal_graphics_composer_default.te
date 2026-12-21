@@ -1,0 +1,12 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-FileCopyrightText: VinderCode
+# SPDX-License-Identifier: Apache-2.0
+#
+
+allow hal_graphics_composer_default self:qipcrtr_socket create_socket_perms;
+allowxperm hal_graphics_composer_default self:qipcrtr_socket ioctl { 0xc300-0xc305 };
+
+# Adreno queries the Qualcomm profile service from the rendering process.
+hal_client_domain(surfaceflinger, vendor_hal_qspmhal)
+hal_client_domain(bootanim, vendor_hal_qspmhal)

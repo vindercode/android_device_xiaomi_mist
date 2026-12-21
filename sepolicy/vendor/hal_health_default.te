@@ -1,0 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-FileCopyrightText: VinderCode
+# SPDX-License-Identifier: Apache-2.0
+#
+
+get_prop(hal_health_default, vendor_soc_name_prop)

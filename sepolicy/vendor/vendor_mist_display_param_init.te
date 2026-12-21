@@ -12,15 +12,3 @@ allow vendor_mist_display_param_init vendor_display_vendor_data_file:file { crea
 allow vendor_init vendor_display_vendor_data_file:dir create_dir_perms;
 allow { hal_graphics_composer_default vendor_mist_displayfeature } vendor_display_vendor_data_file:dir create_dir_perms;
 allow { hal_graphics_composer_default vendor_mist_displayfeature } vendor_display_vendor_data_file:file create_file_perms;
-
-allow system_server vendor_mist_fingerprint_extension_service:service_manager find;
-
-# Stock CamX and the audio HAL probe battery state.
-allow hal_camera_default vendor_sysfs_battery_supply:file r_file_perms;
-r_dir_file(hal_audio_default, vendor_sysfs_battery_supply)
-
-# The stock TFTP daemon drops its startup capabilities after initialization.
-allow vendor_rfs_access self:capability setpcap;
-
-vendor_internal_prop(vendor_mist_audio_receiver_prop)
-set_prop(hal_audio_default, vendor_mist_audio_receiver_prop)

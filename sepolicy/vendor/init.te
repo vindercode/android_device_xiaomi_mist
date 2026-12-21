@@ -1,0 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-FileCopyrightText: VinderCode
+# SPDX-License-Identifier: Apache-2.0
+#
+
+type vendor_mist_mempool_sysfs, fs_type, sysfs_type;
+allow init vendor_mist_mempool_sysfs:file { getattr open write };

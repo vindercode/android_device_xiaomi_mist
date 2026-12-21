@@ -1,0 +1,18 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-FileCopyrightText: VinderCode
+# SPDX-License-Identifier: Apache-2.0
+#
+
+vendor_internal_prop(vendor_mist_camera_hal_prop)
+set_prop(hal_camera_default, vendor_mist_camera_hal_prop)
+get_prop(hal_camera_default, camera_config_prop)
+get_prop(hal_camera_default, vendor_soc_id_prop)
+allow hal_camera_default mnt_vendor_file:dir search;
+allow hal_camera_default self:qipcrtr_socket create_socket_perms;
+allowxperm hal_camera_default self:qipcrtr_socket ioctl { 0xc300-0xc305 };
+
+# CamX reads memory and battery state when configuring capture.
+allow hal_camera_default proc_meminfo:file r_file_perms;
+allow hal_camera_default vendor_sysfs_battery_supply:dir search;
+allow hal_camera_default vendor_sysfs_battery_supply:file r_file_perms;

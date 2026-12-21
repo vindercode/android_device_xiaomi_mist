@@ -1,0 +1,14 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-FileCopyrightText: VinderCode
+# SPDX-License-Identifier: Apache-2.0
+#
+
+type vendor_mist_palm_sensor_sysfs, fs_type, sysfs_type;
+allow vendor_init vendor_mist_palm_sensor_sysfs:file setattr;
+allow hal_sensors_default vendor_mist_palm_sensor_sysfs:file { getattr open read write };
+
+type vendor_mist_proc_proximity, fs_type, proc_type;
+type vendor_mist_proc_proximity_switch, fs_type, proc_type;
+allow vendor_sensors vendor_mist_proc_proximity:file r_file_perms;
+allow vendor_sensors vendor_mist_proc_proximity_switch:file rw_file_perms;

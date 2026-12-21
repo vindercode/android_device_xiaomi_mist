@@ -1,0 +1,13 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-FileCopyrightText: VinderCode
+# SPDX-License-Identifier: Apache-2.0
+#
+
+type vendor_mist_tms_logger, fs_type, proc_type;
+allow hal_nfc_default vendor_mist_tms_logger:file r_file_perms;
+
+type vendor_mist_tms_nfc_service, hal_service_type, service_manager_type;
+allow hal_nfc_default vendor_mist_tms_nfc_service:service_manager { add find };
+neverallow { domain -hal_nfc_default } vendor_mist_tms_nfc_service:service_manager add;
+allow { nfc hal_secure_element_default } vendor_mist_tms_nfc_service:service_manager find;

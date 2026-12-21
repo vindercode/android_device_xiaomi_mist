@@ -1,0 +1,15 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-FileCopyrightText: VinderCode
+# SPDX-License-Identifier: Apache-2.0
+#
+
+vendor_internal_prop(vendor_mist_cnss_address_prop)
+set_prop(vendor_wcnss_service, vendor_mist_cnss_address_prop)
+get_prop(rild, vendor_mist_cnss_address_prop)
+
+# Keep Bluetooth's controller address separate from the WLAN address.
+vendor_internal_prop(vendor_mist_bt_address_prop)
+set_prop(hal_bluetooth_default, vendor_mist_bt_address_prop)
+set_prop(vendor_wcnss_service, vendor_mist_bt_address_prop)
+get_prop(rild, vendor_mist_bt_address_prop)

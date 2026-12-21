@@ -1,0 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-FileCopyrightText: VinderCode
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# The stock TFTP daemon drops its startup capabilities after initialization.
+allow vendor_rfs_access self:capability setpcap;

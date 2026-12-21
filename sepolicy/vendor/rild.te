@@ -1,0 +1,16 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-FileCopyrightText: VinderCode
+# SPDX-License-Identifier: Apache-2.0
+#
+
+vendor_internal_prop(vendor_mist_radio_sim_status_prop)
+set_prop(rild, vendor_mist_radio_sim_status_prop)
+
+vendor_internal_prop(vendor_mist_radio_cta_prop)
+set_prop(rild, vendor_mist_radio_cta_prop)
+
+# Xiaomi QCRIL reads back the OEM IMEI aliases.
+vendor_internal_prop(vendor_mist_radio_identity_prop)
+set_prop(rild, vendor_mist_radio_identity_prop)
+get_prop(rild, boot_status_prop)
