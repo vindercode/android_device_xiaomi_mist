@@ -4,53 +4,53 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# UFS partitions used by recovery and the A/B updater.
-/dev/block/platform/soc/1d84000\.ufshc/by-name/misc    u:object_r:misc_block_device:s0
-/dev/block/platform/soc/1d84000\.ufshc/by-name/metadata    u:object_r:metadata_block_device:s0
-/dev/block/platform/soc/1d84000\.ufshc/by-name/super    u:object_r:super_block_device:s0
-/dev/block/platform/soc/1d84000\.ufshc/by-name/userdata    u:object_r:userdata_block_device:s0
-/dev/block/platform/soc/1d84000\.ufshc/by-name/(boot|init_boot|vendor_boot|dtbo|vbmeta|vbmeta_system)_[ab]    u:object_r:boot_block_device:s0
-/dev/block/platform/soc/1d84000\.ufshc/by-name/recovery_[ab]    u:object_r:recovery_block_device:s0
-/dev/block/platform/soc/1d84000\.ufshc/by-name/(abl|aop|aop_config|bluetooth|cpucp|devcfg|dsp|featenabler|hyp|imagefv|keymaster|mdtp|mdtpsecapp|modem|multiimgoem|multiimgqti|pvmfw|qupfw|qweslicstore|shrm|tz|uefi|uefisecapp|xbl|xbl_config|xbl_ramdump)_[ab]    u:object_r:vendor_mist_ab_firmware_block_device:s0
+/bt_firmware -l    u:object_r:bt_firmware_file:s0
 
-# Alternate name for the UFS controller's BSG node.
-/dev/ufs-bsg0    u:object_r:vendor_bsg_device:s0
-
-/dev/tms_nfc    u:object_r:nfc_device:s0
-/mnt/vendor/persist/goodix(/.*)?    u:object_r:vendor_mist_persist_goodix_file:s0
-/data/vendor/fpdata(/.*)?    u:object_r:vendor_mist_fingerprint_data_file:s0
-/dev/socket/fpsensor_socket    -s    u:object_r:vendor_mist_fingerprint_socket:s0
-/dev/xiaomi-fp    u:object_r:vendor_mist_fingerprint_device:s0
-/odm/bin/hw/android\.hardware\.weaver    u:object_r:hal_weaver_default_exec:s0
-/vendor/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.odm    u:object_r:hal_fingerprint_default_exec:s0
-/vendor/bin/hw/mifaced    u:object_r:hal_face_default_exec:s0
-/vendor/bin/mist-load-modules    u:object_r:vendor_modinstall-sh_exec:s0
-/vendor/bin/mist-poweroff-charge u:object_r:vendor_mist_poweroff_charge_exec:s0
-/odm/bin/hw/vendor\.xiaomi\.hw\.touchfeature-service    u:object_r:vendor_mist_touchfeature_exec:s0
-/vendor/bin/hw/vendor\.xiaomi\.hardware\.displayfeature_aidl-service    u:object_r:vendor_mist_displayfeature_exec:s0
-/vendor/bin/hw/vendor\.xiaomi\.hardware\.micharge-service    u:object_r:vendor_mist_charge_exec:s0
-/odm/bin/hw/vendor\.xiaomi\.sensor\.citsensorservice\.aidl    u:object_r:vendor_mist_citsensor_exec:s0
-/vendor/bin/hw/android\.hardware\.nfc-service-tms    u:object_r:hal_nfc_default_exec:s0
-/vendor/bin/hw/android\.hardware\.secure_element-service-tms    u:object_r:hal_secure_element_default_exec:s0
-/vendor/bin/hw/android\.hardware\.sensors-service\.multihal_mist    u:object_r:hal_sensors_default_exec:s0
-/vendor/bin/hw/android\.hardware\.thermal-service\.qti_mist    u:object_r:hal_thermal_default_exec:s0
-/vendor/bin/hw/android\.hardware\.usb-service\.qti_mist    u:object_r:vendor_hal_usb_qti_exec:s0
-/vendor/bin/hw/android\.hardware\.wifi-service_mist    u:object_r:hal_wifi_default_exec:s0
-/vendor/bin/batterysecret    u:object_r:batterysecret_exec:s0
-/vendor/bin/(displayfeature|ppd)    u:object_r:vendor_mist_displayfeature_exec:s0
-/dev/xiaomi-touch    u:object_r:vendor_mist_touch_device:s0
-/dev/xiaomi-thp    u:object_r:vendor_mist_touch_device:s0
-/dev/mi_display/disp_feature    u:object_r:vendor_mist_display_device:s0
 /data/vendor/display/display_count_data\.txt    u:object_r:vendor_mist_display_count_file:s0
+/data/vendor/face(/.*)?                         u:object_r:face_vendor_data_file:s0
+/data/vendor/fpdata(/.*)?                       u:object_r:vendor_mist_fingerprint_data_file:s0
+/data/vendor/thermal(/.*)?                      u:object_r:vendor_mist_thermal_data_file:s0
+
+# UFS partitions used by recovery and the A/B updater.
+/dev/block/platform/soc/1d84000\.ufshc/by-name/(abl|aop|aop_config|bluetooth|cpucp|devcfg|dsp|featenabler|hyp|imagefv|keymaster|mdtp|mdtpsecapp|modem|multiimgoem|multiimgqti|pvmfw|qupfw|qweslicstore|shrm|tz|uefi|uefisecapp|xbl|xbl_config|xbl_ramdump)_[ab]    u:object_r:vendor_mist_ab_firmware_block_device:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/(boot|init_boot|vendor_boot|dtbo|vbmeta|vbmeta_system)_[ab]                                                                                                                                                         u:object_r:boot_block_device:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/metadata                                                                                                                                                                                                            u:object_r:metadata_block_device:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/misc                                                                                                                                                                                                                u:object_r:misc_block_device:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/recovery_[ab]                                                                                                                                                                                                       u:object_r:recovery_block_device:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/super                                                                                                                                                                                                               u:object_r:super_block_device:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/userdata                                                                                                                                                                                                            u:object_r:userdata_block_device:s0
+
+/dev/mi_display/disp_feature      u:object_r:vendor_mist_display_device:s0
+/dev/socket/fpsensor_socket -s    u:object_r:vendor_mist_fingerprint_socket:s0
+/dev/tms_nfc                      u:object_r:nfc_device:s0
+/dev/ufs-bsg0                     u:object_r:vendor_bsg_device:s0
+/dev/xiaomi-fp                    u:object_r:vendor_mist_fingerprint_device:s0
+/dev/xiaomi-thp                   u:object_r:vendor_mist_touch_device:s0
+/dev/xiaomi-touch                 u:object_r:vendor_mist_touch_device:s0
+
+/mnt/vendor/persist/goodix(/.*)?    u:object_r:vendor_mist_persist_goodix_file:s0
+
+/odm/bin/hw/android\.hardware\.weaver                         u:object_r:hal_weaver_default_exec:s0
+/odm/bin/hw/vendor\.xiaomi\.hw\.touchfeature-service          u:object_r:vendor_mist_touchfeature_exec:s0
+/odm/bin/hw/vendor\.xiaomi\.sensor\.citsensorservice\.aidl    u:object_r:vendor_mist_citsensor_exec:s0
+
+/vendor/bin/(displayfeature|ppd)                                           u:object_r:vendor_mist_displayfeature_exec:s0
+/vendor/bin/batterysecret                                                  u:object_r:batterysecret_exec:s0
+/vendor/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.odm     u:object_r:hal_fingerprint_default_exec:s0
+/vendor/bin/hw/android\.hardware\.nfc-service-tms                          u:object_r:hal_nfc_default_exec:s0
+/vendor/bin/hw/android\.hardware\.secure_element-service-tms               u:object_r:hal_secure_element_default_exec:s0
+/vendor/bin/hw/android\.hardware\.sensors-service\.multihal_mist           u:object_r:hal_sensors_default_exec:s0
+/vendor/bin/hw/android\.hardware\.thermal-service\.qti_mist                u:object_r:hal_thermal_default_exec:s0
+/vendor/bin/hw/android\.hardware\.usb-service\.qti_mist                    u:object_r:vendor_hal_usb_qti_exec:s0
+/vendor/bin/hw/android\.hardware\.wifi-service_mist                        u:object_r:hal_wifi_default_exec:s0
+/vendor/bin/hw/mifaced                                                     u:object_r:hal_face_default_exec:s0
+/vendor/bin/hw/vendor\.xiaomi\.hardware\.displayfeature_aidl-service       u:object_r:vendor_mist_displayfeature_exec:s0
+/vendor/bin/hw/vendor\.xiaomi\.hardware\.micharge-service                  u:object_r:vendor_mist_charge_exec:s0
+/vendor/bin/mi_thermald                                                    u:object_r:mi_thermald_exec:s0
+/vendor/bin/mist-load-modules                                              u:object_r:vendor_modinstall-sh_exec:s0
+/vendor/bin/mist-modem-config                                              u:object_r:vendor_qti_init_shell_exec:s0
+/vendor/bin/mist-poweroff-charge                                           u:object_r:vendor_mist_poweroff_charge_exec:s0
+/vendor/bin/mist_display_param_init                                        u:object_r:vendor_mist_display_param_init_exec:s0
 /vendor/lib(64)?/android\.hardware\.graphics\.allocator-V2-ndk_mist\.so    u:object_r:same_process_hal_file:s0
-/vendor/lib(64)?/android\.hardware\.graphics\.common-V5-ndk_mist\.so    u:object_r:same_process_hal_file:s0
-/vendor/lib(64)?/libgralloctypes_mist\.so    u:object_r:same_process_hal_file:s0
-
-/vendor/bin/mist-modem-config    u:object_r:vendor_qti_init_shell_exec:s0
-/vendor/bin/mi_thermald    u:object_r:mi_thermald_exec:s0
-/data/vendor/thermal(/.*)?    u:object_r:vendor_mist_thermal_data_file:s0
-
-/data/vendor/face(/.*)? u:object_r:face_vendor_data_file:s0
-/bt_firmware -l u:object_r:bt_firmware_file:s0
-
-/vendor/bin/mist_display_param_init    u:object_r:vendor_mist_display_param_init_exec:s0
+/vendor/lib(64)?/android\.hardware\.graphics\.common-V5-ndk_mist\.so       u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libgralloctypes_mist\.so                                  u:object_r:same_process_hal_file:s0

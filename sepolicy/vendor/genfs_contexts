@@ -4,60 +4,60 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-recovery_only(`
-  genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/backlight/panel0-backlight/max_brightness u:object_r:sysfs_leds:s0
-  genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/backlight/panel0-backlight/brightness u:object_r:sysfs_leds:s0
-  genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,ucsi/power_supply/ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1/type u:object_r:sysfs_batteryinfo:s0
-  genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,ucsi/power_supply/ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1/online u:object_r:sysfs_batteryinfo:s0
-  genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,ucsi/power_supply/ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1/current_max u:object_r:sysfs_batteryinfo:s0
-  genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,ucsi/power_supply/ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1/voltage_max u:object_r:sysfs_batteryinfo:s0
-  genfscon sysfs /devices/virtual/block/ram u:object_r:vendor_mist_recovery_ram_block:s0
-')
-
-genfscon sysfs /class/qcom-battery/pd_verifed u:object_r:vendor_mist_battery_auth_sysfs:s0
-genfscon sysfs /class/qcom-battery/request_vdm_cmd u:object_r:vendor_mist_battery_auth_sysfs:s0
-genfscon sysfs /class/qcom-battery/verify_process u:object_r:vendor_mist_battery_auth_sysfs:s0
-genfscon sysfs /class/qcom-battery/verify_digest u:object_r:vendor_mist_battery_auth_sysfs:s0
-genfscon sysfs /class/qcom-battery/pdo2 u:object_r:vendor_mist_battery_auth_sysfs:s0
-genfscon sysfs /class/qcom-battery/adapter_id u:object_r:vendor_mist_battery_auth_sysfs:s0
-genfscon sysfs /class/qcom-battery/adapter_svid u:object_r:vendor_mist_battery_auth_sysfs:s0
-genfscon sysfs /class/qcom-battery/current_state u:object_r:vendor_mist_battery_auth_sysfs:s0
-genfscon sysfs /class/qcom-battery/real_type u:object_r:vendor_mist_battery_auth_sysfs:s0
-genfscon sysfs /kernel/mi_mempool/pids u:object_r:vendor_mist_mempool_sysfs:s0
 genfscon proc /tmsdev/logger u:object_r:vendor_mist_tms_logger:s0
-genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-0/flatmode_check u:object_r:vendor_mist_panel_sysfs:s0
-genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-0/panel_info u:object_r:vendor_mist_panel_sysfs:s0
-genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-0/disp_count u:object_r:vendor_mist_display_count_sysfs:s0
-genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-1/disp_count u:object_r:vendor_mist_display_count_sysfs:s0
-genfscon sysfs /devices/platform/soc/1d84000.ufshc/host0/target0:0:0/0:0:0:0/block/sda/queue/discard_max_bytes u:object_r:vendor_sysfs_mmc_host:s0
-genfscon sysfs /devices/platform/soc/1d84000.ufshc/host0/target0:0:0/0:0:0:0/block/sdb/queue/discard_max_bytes u:object_r:vendor_sysfs_mmc_host:s0
 
-genfscon sysfs /devices/virtual/touch/touch_dev/palm_sensor u:object_r:vendor_mist_palm_sensor_sysfs:s0
-genfscon sysfs /devices/virtual/touch/touch_dev/fod_press_status u:object_r:vendor_mist_fod_touch_sysfs:s0
-genfscon sysfs /devices/virtual/touch/touch_dev/resolution_factor u:object_r:vendor_mist_fod_touch_sysfs:s0
-genfscon sysfs /devices/platform/soc/soc:xiaomi_fingerprint/fingerdown u:object_r:vendor_mist_fod_control_sysfs:s0
-genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-0/disp_param u:object_r:vendor_mist_fod_control_sysfs:s0
+genfscon proc /tp_proximity_data u:object_r:vendor_mist_proc_proximity:s0
+
+genfscon proc /tp_proximity_switch u:object_r:vendor_mist_proc_proximity_switch:s0
 
 genfscon sysfs /class/power_debug/temp_aware u:object_r:vendor_mist_thermal_control_sysfs:s0
+genfscon sysfs /class/qcom-battery/adapter_id u:object_r:vendor_mist_battery_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/adapter_svid u:object_r:vendor_mist_battery_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/authentic u:object_r:vendor_mist_battery_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/charger_partition_poweroffmode u:object_r:vendor_mist_poweroffmode_sysfs:s0
+genfscon sysfs /class/qcom-battery/current_state u:object_r:vendor_mist_battery_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/pd_verifed u:object_r:vendor_mist_battery_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/pdo2 u:object_r:vendor_mist_battery_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/real_type u:object_r:vendor_mist_battery_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/request_vdm_cmd u:object_r:vendor_mist_battery_auth_sysfs:s0
 genfscon sysfs /class/qcom-battery/revchg_bcl u:object_r:vendor_mist_thermal_control_sysfs:s0
+genfscon sysfs /class/qcom-battery/verify_digest u:object_r:vendor_mist_battery_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/verify_process u:object_r:vendor_mist_battery_auth_sysfs:s0
+
+genfscon sysfs /devices/platform/soc/1d84000.ufshc/host0/target0:0:0/0:0:0:0/block/sda/queue/discard_max_bytes u:object_r:vendor_sysfs_mmc_host:s0
+genfscon sysfs /devices/platform/soc/1d84000.ufshc/host0/target0:0:0/0:0:0:0/block/sdb/queue/discard_max_bytes u:object_r:vendor_sysfs_mmc_host:s0
+genfscon sysfs /devices/platform/soc/9c0000.qcom,qupv3_0_geni_se/984000.i2c/i2c-0/0-0028/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a84000.spi/spi_master/spi0/spi0.0/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8350@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8350@0:pon_hlos@1300:pwrkey-bark/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8350@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8350@0:pon_hlos@1300:pwrkey-resin-bark/wakeup u:object_r:sysfs_wakeup:s0
+# The WCD937x codec exposes the wired headset cable states here.
+genfscon sysfs /devices/platform/soc/soc:spf_core_platform/soc:spf_core_platform:lpass-cdc/wcd937x-codec/extcon u:object_r:vendor_sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc/soc:xiaomi_fingerprint/fingerdown u:object_r:vendor_mist_fod_control_sysfs:s0
+genfscon sysfs /devices/platform/soc/soc:xiaomi_fingerprint/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-0/disp_count u:object_r:vendor_mist_display_count_sysfs:s0
+genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-0/disp_param u:object_r:vendor_mist_fod_control_sysfs:s0
+genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-0/flatmode_check u:object_r:vendor_mist_panel_sysfs:s0
+genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-0/panel_info u:object_r:vendor_mist_panel_sysfs:s0
+genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-1/disp_count u:object_r:vendor_mist_display_count_sysfs:s0
+genfscon sysfs /devices/virtual/thermal/thermal_message/balance_mode u:object_r:vendor_mist_thermal_control_sysfs:s0
+genfscon sysfs /devices/virtual/thermal/thermal_message/boost u:object_r:vendor_mist_thermal_boost_sysfs:s0
 genfscon sysfs /devices/virtual/thermal/thermal_message/sconfig u:object_r:vendor_mist_thermal_control_sysfs:s0
 genfscon sysfs /devices/virtual/thermal/thermal_message/temp_state u:object_r:vendor_mist_thermal_control_sysfs:s0
-genfscon sysfs /devices/virtual/thermal/thermal_message/boost u:object_r:vendor_mist_thermal_boost_sysfs:s0
 genfscon sysfs /devices/virtual/thermal/thermal_message/thermal_max_brightness u:object_r:vendor_mist_thermal_control_sysfs:s0
-genfscon sysfs /devices/virtual/thermal/thermal_message/balance_mode u:object_r:vendor_mist_thermal_control_sysfs:s0
+genfscon sysfs /devices/virtual/touch/touch_dev/fod_press_status u:object_r:vendor_mist_fod_touch_sysfs:s0
+genfscon sysfs /devices/virtual/touch/touch_dev/palm_sensor u:object_r:vendor_mist_palm_sensor_sysfs:s0
+genfscon sysfs /devices/virtual/touch/touch_dev/resolution_factor u:object_r:vendor_mist_fod_touch_sysfs:s0
 
 genfscon sysfs /kernel/icnss/wlan_en_delay u:object_r:vendor_mist_wlan_boot_sysfs:s0
 genfscon sysfs /kernel/icnss/wpss_boot u:object_r:vendor_mist_wlan_boot_sysfs:s0
+genfscon sysfs /kernel/mi_mempool/pids u:object_r:vendor_mist_mempool_sysfs:s0
 
-# The WCD937x codec exposes the wired headset cable states here.
-genfscon sysfs /devices/platform/soc/soc:spf_core_platform/soc:spf_core_platform:lpass-cdc/wcd937x-codec/extcon u:object_r:vendor_sysfs_graphics:s0
-
-genfscon proc /tp_proximity_data u:object_r:vendor_mist_proc_proximity:s0
-genfscon proc /tp_proximity_switch u:object_r:vendor_mist_proc_proximity_switch:s0
-genfscon sysfs /class/qcom-battery/authentic u:object_r:vendor_mist_battery_auth_sysfs:s0
-genfscon sysfs /class/qcom-battery/charger_partition_poweroffmode u:object_r:vendor_mist_poweroffmode_sysfs:s0
-genfscon sysfs /devices/platform/soc/soc:xiaomi_fingerprint/wakeup u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/9c0000.qcom,qupv3_0_geni_se/984000.i2c/i2c-0/0-0028/wakeup u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8350@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8350@0:pon_hlos@1300:pwrkey-bark/wakeup u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8350@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8350@0:pon_hlos@1300:pwrkey-resin-bark/wakeup u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a84000.spi/spi_master/spi0/spi0.0/wakeup u:object_r:sysfs_wakeup:s0
+recovery_only(`
+    genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/backlight/panel0-backlight/brightness u:object_r:sysfs_leds:s0
+    genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/backlight/panel0-backlight/max_brightness u:object_r:sysfs_leds:s0
+    genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,ucsi/power_supply/ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1/current_max u:object_r:sysfs_batteryinfo:s0
+    genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,ucsi/power_supply/ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1/online u:object_r:sysfs_batteryinfo:s0
+    genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,ucsi/power_supply/ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1/type u:object_r:sysfs_batteryinfo:s0
+    genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,ucsi/power_supply/ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1/voltage_max u:object_r:sysfs_batteryinfo:s0
+    genfscon sysfs /devices/virtual/block/ram u:object_r:vendor_mist_recovery_ram_block:s0
+')
