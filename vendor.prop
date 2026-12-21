@@ -4,63 +4,62 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Select the Xiaomi audio policy engine configuration in /odm/etc.
+# Audio
 ro.vendor.audio.policy.engine.odm=true
 
-# CNSS loads this vendor client for Wi-Fi performance requests.
-ro.vendor.extension_library=libqti-perfd-client.so
+# Display
+vendor.display.disable_excl_rect_partial_fb=1
+vendor.display.disable_offline_rotator=1
 
-# Adreno's EGL and Vulkan libraries have vendor-specific names.
+# DSP
+vendor.fastrpc.disable.cdsprpcd.daemon=1
+
+# Fingerprint
+persist.vendor.sys.fp.expolevel=0x88
+persist.vendor.sys.fp.fod.location.X_Y=451,2109
+persist.vendor.sys.fp.fod.size.width_height=178,178
+ro.hardware.fp.fod=true
+ro.hardware.fp.fod.location=low
+ro.hardware.fp.fod.lowlight.brightness.threshold=411
+ro.hardware.fp.fod.lowlight.lux.threshold=3
+ro.hardware.fp.fod.touch.ctl.version=2.0
+ro.hardware.fp.mievent=true
+ro.vendor.display.fod_monitor_default_fps=120
+ro.vendor.localhbm.enable=true
+
+# Gatekeeper and KeyMint
+vendor.gatekeeper.is_security_level_spu=0
+vendor.keymint.retry_timer=5
+
+# Graphics
 ro.hardware.egl=adreno
 ro.hardware.vulkan=adreno
 vendor.gralloc.enable_snapalloc=1
 
-# Match the stock SDM composition options for this panel.
-vendor.display.disable_excl_rect_partial_fb=1
-vendor.display.disable_offline_rotator=1
-
-# HyperOS uses the TEE for Gatekeeper and retries KeyMint initialization.
-vendor.gatekeeper.is_security_level_spu=0
-vendor.keymint.retry_timer=5
-
-# HyperOS disables the CDSP listener on Parrot SoC 568.
-vendor.fastrpc.disable.cdsprpcd.daemon=1
-
-# SoC 568 selects the Ravelin codec tables in init.qti.media.sh.
-vendor.media.target_variant=_ravelin
+# Media
 ro.media.xml_variant.codecs=_ravelin
 ro.media.xml_variant.codecs_performance=_ravelin
+vendor.media.target_variant=_ravelin
 
-# The Qualcomm gadget HAL reads the vendor controller and FunctionFS settings.
-vendor.usb.controller=a600000.dwc3
-vendor.usb.use_ffs_mtp=1
-vendor.usb.use_gadget_hal=1
-vendor.usb.rndis.func.name=gsi
-vendor.usb.rmnet.func.name=gsi
-vendor.usb.rmnet.inst.name=rmnet
-vendor.usb.dpl.inst.name=dpl
-vendor.usb.qdss.inst.name=qdss_sw
-vendor.usb.diag.func.name=ffs
-
-# The stock radio stack exposes two SIM slots on the global model.
+# Radio
 persist.radio.multisim.config=dsds
-# Xiaomi QCRIL uses these to select its regional configuration.
-ro.vendor.radio.build_region=global
-ro.vendor.radio.build_profile=miui
-persist.vendor.radio.enableadvancedscan=true
-persist.vendor.radio.sib16_support=1
 persist.vendor.data.mutualex.mode=wifipreferred
 persist.vendor.dpm.vndr.feature=11
+persist.vendor.radio.enableadvancedscan=true
+persist.vendor.radio.sib16_support=1
+ro.vendor.radio.build_profile=miui
+ro.vendor.radio.build_region=global
 
-# Parameters used by the stock optical fingerprint HAL and its panel.
-ro.hardware.fp.fod=true
-ro.hardware.fp.fod.location=low
-ro.hardware.fp.fod.touch.ctl.version=2.0
-ro.hardware.fp.fod.lowlight.lux.threshold=3
-ro.hardware.fp.fod.lowlight.brightness.threshold=411
-ro.hardware.fp.mievent=true
-ro.vendor.localhbm.enable=true
-ro.vendor.display.fod_monitor_default_fps=120
-persist.vendor.sys.fp.expolevel=0x88
-persist.vendor.sys.fp.fod.location.X_Y=451,2109
-persist.vendor.sys.fp.fod.size.width_height=178,178
+# USB
+vendor.usb.controller=a600000.dwc3
+vendor.usb.diag.func.name=ffs
+vendor.usb.dpl.inst.name=dpl
+vendor.usb.qdss.inst.name=qdss_sw
+vendor.usb.rmnet.func.name=gsi
+vendor.usb.rmnet.inst.name=rmnet
+vendor.usb.rndis.func.name=gsi
+vendor.usb.use_ffs_mtp=1
+vendor.usb.use_gadget_hal=1
+
+# Wi-Fi
+ro.vendor.extension_library=libqti-perfd-client.so
