@@ -74,7 +74,7 @@ cqhci.ko
 sdhci-msm.ko
 ufshcd-crypto-qti.ko
 miev.ko
-ufs_qcom.ko
+ufs-qcom.ko
 qcom-ipcc.ko
 msm_qmp.ko
 qcom_hwspinlock.ko
