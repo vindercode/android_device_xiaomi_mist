@@ -20,6 +20,22 @@ def fix_ims_apk(_context, _file, file_path, *, tmp_dir=None):
     patch_ims_apk(Path(file_path))
 
 
+def audio_effects_fixup():
+    return blob_fixup().regex_replace(
+        r'path="('
+        + "|".join((
+            "libbundleaidl",
+            "libdownmixaidl",
+            "libdynamicsprocessingaidl",
+            "libloudnessenhanceraidl",
+            "libreverbaidl",
+            "libvisualizeraidl",
+        ))
+        + r')\.so"',
+        r'path="\1_mist.so"',
+    )
+
+
 blob_fixups = {
     "vbmeta.img": blob_fixup().call(keep_firmware_descriptors, need_tmp_dir=False),
     tuple(vintf_fragments): blob_fixup().call(
@@ -138,19 +154,19 @@ blob_fixups = {
         "vendor/etc/audio/sku_parrot/audio_effects_config_stub.xml",
         "vendor/etc/audio/sku_parrotlite/audio_effects_config.xml",
         "vendor/etc/audio/sku_parrotlite/audio_effects_config_stub.xml",
-        "vendor/etc/audio/sku_ravelin/audio_effects_config.xml",
         "vendor/etc/audio/sku_ravelin/audio_effects_config_stub.xml",
-    ): blob_fixup().regex_replace(
-        r'path="('
-        + "|".join((
-            "libbundleaidl",
-            "libdownmixaidl",
-            "libdynamicsprocessingaidl",
-            "libloudnessenhanceraidl",
-            "libreverbaidl",
-            "libvisualizeraidl",
-        ))
-        + r')\.so"',
-        r'path="\1_mist.so"',
+    ): audio_effects_fixup(),
+    # The Ravelin AIDL factory has no hw_acc type or AudioSphere implementation.
+    "vendor/etc/audio/sku_ravelin/audio_effects_config.xml": audio_effects_fixup().regex_replace(
+        r'(?m)^[ \t]*<library name="audiosphere" path="libasphere\.so"/>\r?\n',
+        "",
+    ).regex_replace(
+        r'(?m)^[ \t]*<effect name="audiosphere" library="audiosphere" '
+        r'uuid="184e62ab-2d19-4364-9d1b-c0a40733866c"/>\r?\n',
+        "",
+    ).regex_replace(
+        r'(?m)^[ \t]*<effect name="hw_acc" library="offload_bundle" '
+        r'uuid="7d1580bd-297f-4683-9239-e475b6d1d69f"/>\r?\n',
+        "",
     ),
 }
