@@ -4,6 +4,14 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 
+cc_binary {
+    name: "mist_display_param_init",
+    srcs: ["init/mist_display_param_init.cpp"],
+    shared_libs: ["libbase", "liblog"],
+    init_rc: ["init/init.mist-display-param.rc"],
+    vendor: true,
+}
+
 cc_library_static {
     name: "librecovery_ui_mist",
     defaults: ["recovery_defaults"],
@@ -17,51 +25,11 @@ cc_library_static {
     visibility: ["//bootable/recovery:__pkg__"],
 }
 
-sh_binary {
-    name: "mist-load-modules",
-    src: "init/mist-load-modules.sh",
-    vendor: true,
-}
-
-sh_binary {
-    name: "mist-modem-config",
-    src: "init/mist-modem-config.sh",
-    vendor: true,
-}
-
-sh_binary {
-    name: "mist-poweroff-charge",
-    src: "init/mist-poweroff-charge.sh",
-    vendor: true,
-}
-
 install_symlink {
     name: "firmware_wlanmdsp.otaupdate_symlink",
     vendor: true,
     installed_location: "firmware/wlanmdsp.otaupdate",
     symlink_target: "/data/vendor/firmware/wlanmdsp.mbn",
-}
-
-// The stock MCS calibration client looks in /vendor/etc before SKU selection.
-install_symlink {
-    name: "mist_mixer_paths_ravelin_qrd",
-    vendor: true,
-    installed_location: "etc/mixer_paths_ravelin_qrd.xml",
-    symlink_target: "audio/sku_ravelin/mixer_paths_ravelin_qrd.xml",
-}
-
-install_symlink {
-    name: "mist_wlan_adrastea_config",
-    vendor: true,
-    installed_location: "firmware/wlan/qca_cld/adrastea/WCNSS_qcom_cfg.ini",
-    symlink_target: "/vendor/etc/wifi/adrastea/WCNSS_qcom_cfg.ini",
-}
-
-install_symlink {
-    name: "mist_pal_resource_config",
-    vendor: true,
-    installed_location: "etc/resourcemanager_ravelin_qrd.xml",
-    symlink_target: "audio/sku_ravelin/resourcemanager_ravelin_qrd.xml",
 }
 
 install_symlink {
@@ -92,22 +60,11 @@ install_symlink {
     symlink_target: "/vendor/firmware_mnt/image/adrastea/regdb.bin",
 }
 
-java_library {
-    name: "mist-fingerprint-lifecycle",
-    srcs: ["fingerprint/MistFingerprintLifecycle.java"],
-    // SystemService is in services.core. The final services jar traces references
-    // from this system-server classpath jar during optimization.
-    libs: ["services.core"],
-    installable: true,
+install_symlink {
+    name: "mist_ims_media_jni_symlink",
     system_ext_specific: true,
-}
-
-cc_binary {
-    name: "mist_display_param_init",
-    srcs: ["init/mist_display_param_init.cpp"],
-    shared_libs: ["libbase", "liblog"],
-    init_rc: ["init/init.mist-display-param.rc"],
-    vendor: true,
+    installed_location: "priv-app/ims/lib/arm64/libimsmedia_jni.so",
+    symlink_target: "/system_ext/lib64/libimsmedia_jni.so",
 }
 
 // Mirror the stock IMS application's native library search path.
@@ -118,9 +75,52 @@ install_symlink {
     symlink_target: "/system_ext/lib64/libSurfaceUtil_jni.so",
 }
 
+// The stock MCS calibration client looks in /vendor/etc before SKU selection.
 install_symlink {
-    name: "mist_ims_media_jni_symlink",
+    name: "mist_mixer_paths_ravelin_qrd",
+    vendor: true,
+    installed_location: "etc/mixer_paths_ravelin_qrd.xml",
+    symlink_target: "audio/sku_ravelin/mixer_paths_ravelin_qrd.xml",
+}
+
+install_symlink {
+    name: "mist_pal_resource_config",
+    vendor: true,
+    installed_location: "etc/resourcemanager_ravelin_qrd.xml",
+    symlink_target: "audio/sku_ravelin/resourcemanager_ravelin_qrd.xml",
+}
+
+install_symlink {
+    name: "mist_wlan_adrastea_config",
+    vendor: true,
+    installed_location: "firmware/wlan/qca_cld/adrastea/WCNSS_qcom_cfg.ini",
+    symlink_target: "/vendor/etc/wifi/adrastea/WCNSS_qcom_cfg.ini",
+}
+
+java_library {
+    name: "mist-fingerprint-lifecycle",
+    srcs: ["fingerprint/MistFingerprintLifecycle.java"],
+    // SystemService is in services.core. The final services jar traces references
+    // from this system-server classpath jar during optimization.
+    libs: ["services.core"],
+    installable: true,
     system_ext_specific: true,
-    installed_location: "priv-app/ims/lib/arm64/libimsmedia_jni.so",
-    symlink_target: "/system_ext/lib64/libimsmedia_jni.so",
+}
+
+sh_binary {
+    name: "mist-load-modules",
+    src: "init/mist-load-modules.sh",
+    vendor: true,
+}
+
+sh_binary {
+    name: "mist-modem-config",
+    src: "init/mist-modem-config.sh",
+    vendor: true,
+}
+
+sh_binary {
+    name: "mist-poweroff-charge",
+    src: "init/mist-poweroff-charge.sh",
+    vendor: true,
 }
