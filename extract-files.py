@@ -24,14 +24,22 @@ def odm_xml_parser(library, partition):
 
 
 class MistModule(ExtractUtilsModule):
+    camera_ndk = "vendor/lib64/libcamera2ndk_vendor_mist.so"
+
     def process_pinned_file(self, file, file_path, restored):
         result = super().process_pinned_file(file, file_path, restored)
-        # Allow a stale backup to fall through to the source. Never install a
-        # different listener just because extract-utils only warned about it.
-        if (not restored and file.dst == "vendor/lib64/libQTEEConnector_listener.so"
-                and result != PinnedFileProcessResult.MATCH):
-            raise ValueError("Expected the pinned Sky India QTEE listener")
+        # Let a stale backup fall through to the source, which must match.
+        if (not restored and result != PinnedFileProcessResult.MATCH
+                and file.dst in (self.camera_ndk, "vendor/lib64/libQTEEConnector_listener.so")):
+            raise ValueError(f"Expected the pinned blob for {file.dst}")
         return result
+
+    def process_kanged_file(self, file, file_path):
+        # Keep the camera instruction replacements tied to the pinned binary.
+        if file.dst == self.camera_ndk:
+            self.process_pinned_file(file, file_path, restored=False)
+            return
+        super().process_kanged_file(file, file_path)
 
 
 module = MistModule(

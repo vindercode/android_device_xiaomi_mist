@@ -385,7 +385,7 @@ vendor/lib64/libbluetooth_audio_session_qti_2_1.so
 vendor/lib64/libbtnv.so
 vendor/lib64/libc++_shared.so
 vendor/lib64/libcacertclient.so
-vendor/lib64/libcamera2ndk_vendor.so:vendor/lib64/libcamera2ndk_vendor_mist.so;FIX_SONAME
+vendor/lib64/libcamera2ndk_vendor.so:vendor/lib64/libcamera2ndk_vendor_mist.so;FIX_SONAME|0d8e20584b4150378d7b0dc0e21c81e3183fc94d|4d6de74fc0533db6db86d2a23c4cbaa1f12c099b
 vendor/lib64/libcamerapostproc.so
 vendor/lib64/libcamxcommonutils.so
 vendor/lib64/libcamxexternalformatutils.so

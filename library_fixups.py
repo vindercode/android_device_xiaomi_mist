@@ -192,6 +192,21 @@ library_fixups = {
         "vendor/lib64/android.hardware.bluetooth.audio-impl_mist.so",
         "vendor/lib64/libbluetooth_audio_session_mist.so",
     ): private_library_dependencies("libbluetooth_audio_session_aidl"),
+    "vendor/lib64/libcamera2ndk_vendor_mist.so": blob_fixup()
+    # checkAndFireSequenceCompleteLocked: defer retirement while flushing.
+    .sig_replace(
+        "BA FE FF 90 5A FF 28 91 BB FE FF B0 7B A7 2B 91",
+        "68 A2 43 39 68 34 00 35 FA DB E9 70 3B 61 EA 30",
+    )
+    # onDeviceIdle: clear mFlushing and recheck before posting onReady.
+    .sig_replace(
+        "A8 6E 40 F9 A8 0D 00 B4 A1 FE FF B0 21 FC 28 91 "
+        "A2 FE FF F0 42 0C 0A 91 C0 00 80 52 7B 70 00 94 "
+        "F6 03 15 AA C0 0E 4B F8 80 04 00 B4 01 00 40 F9 1F 20 03 D5",
+        "BF A2 03 39 E0 03 15 AA 12 07 00 94 A8 6E 40 F9 "
+        "48 0D 00 B4 81 C0 EA 70 82 82 EB 70 C0 00 80 52 "
+        "7A 70 00 94 F6 03 15 AA C0 0E 4B F8 60 04 00 B4 01 00 40 F9",
+    ),
     "vendor/lib64/libmiface.so": private_library_dependencies(
         "libcamera2ndk_vendor",
         "libui",
