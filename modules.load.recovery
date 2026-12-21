@@ -106,6 +106,7 @@ pinctrl-spmi-gpio.ko
 pinctrl-spmi-mpp.ko
 pwm-qti-lpg.ko
 qmi_helpers.ko
+qcom_pdr_msg.ko
 pdr_interface.ko
 qti_pmic_glink.ko
 ucsi_qti_glink.ko
