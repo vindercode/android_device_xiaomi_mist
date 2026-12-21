@@ -5,7 +5,6 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <compatibility-matrix version="2.0" type="framework">
-    <!-- Stock Mist AIDL declarations verified against the packaged and HyperOS 4 manifests. -->
     <hal format="aidl" optional="true">
         <name>vendor.qti.ImsRtpService</name>
         <version>1</version>
@@ -79,18 +78,18 @@
         </interface>
     </hal>
     <hal format="aidl" optional="true">
-        <name>vendor.qti.hardware.cacertaidlservice</name>
-        <version>1</version>
-        <interface>
-            <name>IService</name>
-            <instance>default</instance>
-        </interface>
-    </hal>
-    <hal format="aidl" optional="true">
         <name>vendor.qti.hardware.bttpi</name>
         <version>3</version>
         <interface>
             <name>IBtTpi</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
+        <name>vendor.qti.hardware.cacertaidlservice</name>
+        <version>1</version>
+        <interface>
+            <name>IService</name>
             <instance>default</instance>
         </interface>
     </hal>
@@ -359,6 +358,14 @@
         </interface>
     </hal>
     <hal format="aidl" optional="true">
+        <name>vendor.qti.qspmhal</name>
+        <version>1</version>
+        <interface>
+            <name>IQspmhal</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
         <name>vendor.qti.snapdragonServices</name>
         <version>1</version>
         <interface>
@@ -399,10 +406,26 @@
         </interface>
     </hal>
     <hal format="aidl" optional="true">
+        <name>vendor.xiaomi.hardware.miauthsecretd</name>
+        <version>1</version>
+        <interface>
+            <name>ICpaceService</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
         <name>vendor.xiaomi.hardware.micharge</name>
         <version>2</version>
         <interface>
             <name>IMiCharge</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
+        <name>vendor.xiaomi.hardware.oldcredential</name>
+        <version>1</version>
+        <interface>
+            <name>IOldCredentialService</name>
             <instance>default</instance>
         </interface>
     </hal>
@@ -419,30 +442,6 @@
         <version>1</version>
         <interface>
             <name>ICitSensorService</name>
-            <instance>default</instance>
-        </interface>
-    </hal>
-    <hal format="aidl" optional="true">
-        <name>vendor.qti.qspmhal</name>
-        <version>1</version>
-        <interface>
-            <name>IQspmhal</name>
-            <instance>default</instance>
-        </interface>
-    </hal>
-    <hal format="aidl" optional="true">
-        <name>vendor.xiaomi.hardware.miauthsecretd</name>
-        <version>1</version>
-        <interface>
-            <name>ICpaceService</name>
-            <instance>default</instance>
-        </interface>
-    </hal>
-    <hal format="aidl" optional="true">
-        <name>vendor.xiaomi.hardware.oldcredential</name>
-        <version>1</version>
-        <interface>
-            <name>IOldCredentialService</name>
             <instance>default</instance>
         </interface>
     </hal>
