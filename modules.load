@@ -244,6 +244,3 @@ msm_video.ko
 qseecom_dlkm.ko
 msm_kgsl.ko
 panel_event_notifier.ko
-seccam_test_driver.ko
-hdcp2p2_test.ko
-tornado_mod.ko
