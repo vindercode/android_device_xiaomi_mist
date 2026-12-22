@@ -1956,13 +1956,11 @@ vendor/etc/sysconfig/cacert-oem-defined-uids.xml
 vendor/etc/vintf/manifest/cacert-saidl.xml
 vendor/lib64/libjnihelper.so
 
-# Stock library originals
+# Platform-signed applications
 system_ext/app/ImsDataChannelService/ImsDataChannelService.apk|7c198477a2a1d4b319bc18e142135bb2a0059d69
 system_ext/priv-app/QtiTelephony/QtiTelephony.apk|1ac49bcc5cb6c5133db66dd51640de631873a0f2
 system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk|4a25c21a6a9f5ab39e750754e186c0562b9a20e0
 vendor/app/CACertService/CACertService.apk;REQUIRED=libjnihelper|9f5f0bf844b8b71c3ff0c5706cdf704137d546ab
-vendor/lib64/libcodec2_hidl_plugin.so;EXTRACT_ONLY|7a984cad69c5d076e406a41d7b4eab110e9a9512
-vendor/lib64/libnbaio_mono.so;EXTRACT_ONLY|f298a2f8a4c92cfdab53d9c8c2be5e2ca68e916b
 
 ## QTEE listener - from Redmi/sky/sky:14/UKQ1.230917.001/V816.0.4.0.UMWINXM:user/release-keys
 vendor/lib64/libQTEEConnector_listener.so|041952f93b2c31d96537811f595e18a49e2e64b5
