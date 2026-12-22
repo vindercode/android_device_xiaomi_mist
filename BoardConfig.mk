@@ -39,33 +39,8 @@ TARGET_PROVIDES_AUDIO_HAL := true
 TARGET_BOOTLOADER_BOARD_NAME := parrot
 TARGET_NO_BOOTLOADER := true
 
-# Boot
-BOARD_BOOT_HEADER_VERSION := 4
-BOARD_RAMDISK_USE_LZ4 := true
-BOARD_MKBOOTIMG_ARGS := --header_version $(BOARD_BOOT_HEADER_VERSION) \
-    --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 \
-    --tags_offset 0x00000100 --dtb_offset 0x01f00000
-
 # Display
 TARGET_SCREEN_DENSITY := 400
-
-# DTB / DTBO
-BOARD_DTBO_CFG := $(DEVICE_PATH)/dtbo.cfg
-BOARD_INCLUDE_DTB_IN_BOOTIMG := true
-BOARD_KERNEL_SEPARATED_DTBO := true
-TARGET_NEEDS_DTBOIMAGE := true
-TARGET_DTB_LIST_WILDCARD := \
-    vendor/mist/parrot-4gb \
-    vendor/mist/parrot-sg \
-    vendor/mist/parrot \
-    vendor/mist/parrotp-sg \
-    vendor/mist/parrotp \
-    vendor/mist/ravelin-4gb \
-    vendor/mist/ravelin-sg \
-    vendor/mist/ravelin \
-    vendor/mist/ravelinp-4gb \
-    vendor/mist/ravelinp-sg \
-    vendor/mist/ravelinp
 
 # Filesystem
 TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/config.fs
@@ -74,19 +49,20 @@ BOARD_ROOT_EXTRA_SYMLINKS += \
     /vendor/bt_firmware:/bt_firmware \
     /vendor/dsp:/dsp
 
-# Init Boot
+# Kernel
+BOARD_DTBO_CFG := $(DEVICE_PATH)/dtbo.cfg
+BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+BOARD_KERNEL_SEPARATED_DTBO := true
+TARGET_NEEDS_DTBOIMAGE := true
+
+BOARD_BOOT_HEADER_VERSION := 4
+BOARD_RAMDISK_USE_LZ4 := true
+BOARD_MKBOOTIMG_ARGS := --header_version $(BOARD_BOOT_HEADER_VERSION) \
+    --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 \
+    --tags_offset 0x00000100 --dtb_offset 0x01f00000
+
 BOARD_INIT_BOOT_HEADER_VERSION := 4
 BOARD_MKBOOTIMG_INIT_ARGS := --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
-
-# Kernel
-BOARD_BOOTCONFIG := \
-    androidboot.hardware=qcom \
-    androidboot.memcg=1 \
-    androidboot.usbcontroller=a600000.dwc3 \
-    androidboot.load_modules_parallel=true \
-    androidboot.hypervisor.protected_vm.supported=true
-
-BOARD_KERNEL_CMDLINE := video=vfb:640x400,bpp=32,memsize=3072000 android_arch_task_struct_size=1024 erofs.reserved_pages=64
 
 BOARD_USES_GENERIC_KERNEL_IMAGE := true
 BOARD_KERNEL_BASE := 0x00000000
@@ -100,6 +76,31 @@ TARGET_KERNEL_CONFIG := \
     gki_defconfig \
     vendor/parrot_perf.config \
     vendor/xiaomi/mist.config
+
+TARGET_DTB_LIST_WILDCARD := \
+    vendor/mist/parrot-4gb \
+    vendor/mist/parrot-sg \
+    vendor/mist/parrot \
+    vendor/mist/parrotp-sg \
+    vendor/mist/parrotp \
+    vendor/mist/ravelin-4gb \
+    vendor/mist/ravelin-sg \
+    vendor/mist/ravelin \
+    vendor/mist/ravelinp-4gb \
+    vendor/mist/ravelinp-sg \
+    vendor/mist/ravelinp
+
+BOARD_BOOTCONFIG := \
+    androidboot.hardware=qcom \
+    androidboot.memcg=1 \
+    androidboot.usbcontroller=a600000.dwc3 \
+    androidboot.load_modules_parallel=true \
+    androidboot.hypervisor.protected_vm.supported=true
+
+BOARD_KERNEL_CMDLINE := \
+    video=vfb:640x400,bpp=32,memsize=3072000 \
+    android_arch_task_struct_size=1024 \
+    erofs.reserved_pages=64
 
 # Kernel modules
 BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load.system_dlkm))
@@ -142,10 +143,8 @@ TARGET_KERNEL_EXT_MODULES := \
     nxp/opensource/driver \
     xiaomi/mist:kbuild
 
-# Metadata
-BOARD_USES_METADATA_PARTITION := true
-
 # Partitions
+BOARD_USES_METADATA_PARTITION := true
 BOARD_BOOTIMAGE_PARTITION_SIZE := 100663296
 BOARD_DTBOIMG_PARTITION_SIZE := 25165824
 BOARD_INIT_BOOT_IMAGE_PARTITION_SIZE := 8388608
@@ -203,13 +202,13 @@ $(call soong_config_set_bool,QTI_GPT_UTILS,USE_BSG_FRAMEWORK,true)
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 
-# Security
-VENDOR_SECURITY_PATCH := 2026-05-05
-
 # SEPolicy
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/system_ext/private
 include device/qcom/sepolicy_vndr/SEPolicy.mk
+
+# Vendor security patch
+VENDOR_SECURITY_PATCH := 2026-05-05
 
 # Verified Boot
 BOARD_AVB_ENABLE := true
@@ -249,6 +248,7 @@ DEVICE_MANIFEST_FILE := \
 ifneq (,$(filter eng userdebug,$(TARGET_BUILD_VARIANT)))
 DEVICE_MANIFEST_FILE += $(MIST_VENDOR_MANIFESTS)/vendor.qti.diag.hal.service.xml
 endif
+
 ODM_MANIFEST_FILES := vendor/xiaomi/mist/proprietary/odm/etc/vintf/manifest_hcesim_dsds.xml
 
 # Wi-Fi
@@ -262,4 +262,5 @@ WIFI_FEATURE_SUPPLICANT_11AX := true
 WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 WPA_SUPPLICANT_VERSION := VER_0_8_X
 
+# Vendor
 include vendor/xiaomi/mist/BoardConfigVendor.mk
