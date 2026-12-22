@@ -1340,7 +1340,7 @@ vendor/firmware/gen6_3_26_0_zap.mbn
 vendor/firmware/gen6_3_26_0_zap.mdt
 
 ## HyperOS 3 call audio bridge - from Redmi/mist/mist:16/BP2A.250605.031.A3/OS3.0.304.0.WPUMIXM:user/release-keys
-system_ext/app/QtiTelephonyService/QtiTelephonyService.apk;REQUIRED=qti-telephony-hidl-wrapper|ad2570452f66f8ece65544db77d2f697293645c4
+system_ext/app/QtiTelephonyService/QtiTelephonyService.apk;REQUIRED=qti-telephony-hidl-wrapper|ad2570452f66f8ece65544db77d2f697293645c4|ea3cf4aab631533ea705cd4c7a5293c9fdad9e9b
 
 # IMS
 system_ext/lib64/libSurfaceUtil_jni.so
@@ -1528,10 +1528,10 @@ vendor/lib64/libperipheral_client.so
 system_ext/etc/permissions/vendor.qti.imsdcservice.xml
 
 # Platform-signed applications
-system_ext/app/ImsDataChannelService/ImsDataChannelService.apk|7c198477a2a1d4b319bc18e142135bb2a0059d69
-system_ext/priv-app/QtiTelephony/QtiTelephony.apk|1ac49bcc5cb6c5133db66dd51640de631873a0f2
-system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk|4a25c21a6a9f5ab39e750754e186c0562b9a20e0
-vendor/app/CACertService/CACertService.apk;REQUIRED=libjnihelper|9f5f0bf844b8b71c3ff0c5706cdf704137d546ab
+system_ext/app/ImsDataChannelService/ImsDataChannelService.apk|7c198477a2a1d4b319bc18e142135bb2a0059d69|8215a7b85ed4036c39853543692a24b1ca73b64c
+system_ext/priv-app/QtiTelephony/QtiTelephony.apk|1ac49bcc5cb6c5133db66dd51640de631873a0f2|fde567e39ab998a1f71e59be7171c33d1592863b
+system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk|4a25c21a6a9f5ab39e750754e186c0562b9a20e0|9b21f6d64dc6bc8d0dd5176ad0d2cd07bb7056bb
+vendor/app/CACertService/CACertService.apk;REQUIRED=libjnihelper|9f5f0bf844b8b71c3ff0c5706cdf704137d546ab|11cb52c60b5b268ecbbc8146becda95e446bc2e7
 
 # Power
 vendor/bin/hw/android.hardware.power-service

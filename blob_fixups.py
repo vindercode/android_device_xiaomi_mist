@@ -10,14 +10,24 @@ from pathlib import Path
 from extract_utils.fixups_blob import blob_fixup
 
 from firmware_fixups import keep_firmware_descriptors
-from ims_compat import patch_ims_apk
+from ims_compat import prepare_platform_apk
 from library_fixups import library_fixups
 from perf_fixups import strip_fingerprint_storage_boost, strip_unavailable_perf_resources
 from vintf_fixups import extract_vintf_fragment, vintf_fragments
 
 
-def fix_ims_apk(_context, _file, file_path, *, tmp_dir=None):
-    patch_ims_apk(Path(file_path))
+ims_apk = "system_ext/priv-app/ims/ims.apk"
+platform_apps = (
+    "system_ext/app/ImsDataChannelService/ImsDataChannelService.apk",
+    "system_ext/app/QtiTelephonyService/QtiTelephonyService.apk",
+    "system_ext/priv-app/QtiTelephony/QtiTelephony.apk",
+    "system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk",
+    "vendor/app/CACertService/CACertService.apk",
+)
+
+
+def fix_platform_apk(_context, file, file_path, *, tmp_dir=None):
+    prepare_platform_apk(Path(file_path), adapt_ims=file.dst == ims_apk)
 
 
 def audio_effects_fixup():
@@ -51,7 +61,7 @@ blob_fixups = {
         r"<ambientLightHorizonLong>3000</ambientLightHorizonLong>",
         "<ambientLightHorizonLong>10000</ambientLightHorizonLong>",
     ),
-    "system_ext/priv-app/ims/ims.apk": blob_fixup().call(fix_ims_apk, need_tmp_dir=False),
+    (ims_apk, *platform_apps): blob_fixup().call(fix_platform_apk, need_tmp_dir=False),
     "vendor/etc/perf/perfboostsconfig.xml": blob_fixup().call(
         strip_unavailable_perf_resources, need_tmp_dir=False,
     ),

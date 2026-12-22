@@ -15,8 +15,9 @@ sys.path.insert(0, str(root / "external/avb"))
 from extract_utils.fixups_lib import lib_fixups
 from extract_utils.main import ExtractUtils, ExtractUtilsModule
 from extract_utils.module import PinnedFileProcessResult, ProprietaryFile, ProprietaryFileType
+from extract_utils.utils import file_path_sha1
 
-from blob_fixups import blob_fixups
+from blob_fixups import blob_fixups, platform_apps
 
 
 def odm_xml_parser(library, partition):
@@ -26,17 +27,26 @@ def odm_xml_parser(library, partition):
 class MistModule(ExtractUtilsModule):
     camera_ndk = "vendor/lib64/libcamera2ndk_vendor_mist.so"
 
+    strict_pins = (camera_ndk, "vendor/lib64/libQTEEConnector_listener.so", *platform_apps)
+
     def process_pinned_file(self, file, file_path, restored):
+        # OTA platform signatures differ from stock. Require the same pinned
+        # build input after removing the signing metadata in either case.
+        if not restored and file.dst in platform_apps:
+            if not file.fixup_hash:
+                raise ValueError(f"Missing platform APK fixup hash for {file.dst}")
+            if file_path_sha1(file_path) not in (file.hash, file.fixup_hash):
+                self.fixup_module_file(file, file_path)
+
         result = super().process_pinned_file(file, file_path, restored)
         # Let a stale backup fall through to the source, which must match.
         if (not restored and result != PinnedFileProcessResult.MATCH
-                and file.dst in (self.camera_ndk, "vendor/lib64/libQTEEConnector_listener.so")):
+                and file.dst in self.strict_pins):
             raise ValueError(f"Expected the pinned blob for {file.dst}")
         return result
 
     def process_kanged_file(self, file, file_path):
-        # Keep the camera instruction replacements tied to the pinned binary.
-        if file.dst == self.camera_ndk:
+        if file.dst in self.strict_pins:
             self.process_pinned_file(file, file_path, restored=False)
             return
         super().process_kanged_file(file, file_path)

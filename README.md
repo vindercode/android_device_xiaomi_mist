@@ -26,14 +26,11 @@ Run `./extract-files.py /path/to/lineage-mist.zip` from this directory.
 The ZIP supplies the installed files and the two AVB descriptors from
 `vbmeta.img`. The six CamX striping libraries are extracted locally.
 
-LineageOS signs five apps with its platform key. To recover the original
-APK containers on a clean checkout, run both commands after extraction.
-Use the unpacked filesystems of the Global Mist releases named in
-`proprietary-files.txt`.
+The extractor checks five platform apps against their pinned build
+inputs after removing signing metadata. This lets the stock and LineageOS
+copies produce the same files. Soong signs the apps with the platform key.
 
-```sh
-./extract-files.py --no-cleanup --section 'Platform-signed applications' /path/to/HyperOS4/filesystems
-./extract-files.py --no-cleanup --section '*HyperOS 3 call audio bridge*' /path/to/HyperOS3/filesystems
-```
-
-Subsequent extractions retain the pinned originals.
+For extraction from stock, use the releases listed in
+`proprietary-files.txt`. Start with the Sky QTEE listener and the Mist
+HyperOS 3 call audio bridge, then extract the remaining files from
+HyperOS 4. Include `vbmeta.img` alongside the unpacked partitions.

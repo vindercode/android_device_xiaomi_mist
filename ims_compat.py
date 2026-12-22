@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-"""Adapt the pinned stock IMS APK to the non-MIUI framework."""
+"""Prepare platform-signed APK inputs and adapt IMS to the non-MIUI framework."""
 
 import hashlib
 import struct
@@ -14,11 +14,14 @@ from pathlib import Path
 from zipfile import ZipFile
 
 
-def patch_ims_apk(apk_path: Path) -> None:
+def prepare_platform_apk(apk_path: Path, *, adapt_ims: bool) -> None:
     with tempfile.TemporaryDirectory(dir=apk_path.parent) as tmp:
         patched_apk = Path(tmp) / apk_path.name
         with ZipFile(apk_path) as original, ZipFile(patched_apk, 'w') as patched:
-            if original.namelist().count('classes.dex') != 1:
+            names = original.namelist()
+            if len(names) != len(set(names)):
+                raise ValueError(f'Duplicate ZIP entry in {apk_path.name}')
+            if adapt_ims and names.count('classes.dex') != 1:
                 raise ValueError('Expected one primary dex in the Mist IMS APK')
             for entry in original.infolist():
                 # Soong signs this APK with the ROM platform certificate.
@@ -27,7 +30,7 @@ def patch_ims_apk(apk_path: Path) -> None:
                 ):
                     continue
                 content = original.read(entry)
-                if entry.filename == 'classes.dex':
+                if adapt_ims and entry.filename == 'classes.dex':
                     content = patch_dex(content)
                 patched.writestr(entry, content)
         patched_apk.chmod(apk_path.stat().st_mode & 0o777)
