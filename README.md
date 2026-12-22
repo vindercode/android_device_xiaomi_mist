@@ -30,7 +30,20 @@ The extractor checks five platform apps against their pinned build
 inputs after removing signing metadata. This lets the stock and LineageOS
 copies produce the same files. Soong signs the apps with the platform key.
 
-For extraction from stock, use the releases listed in
-`proprietary-files.txt`. Start with the Sky QTEE listener and the Mist
-HyperOS 3 call audio bridge, then extract the remaining files from
-HyperOS 4. Include `vbmeta.img` alongside the unpacked partitions.
+For a fresh stock extraction, set `sky`, `hyper3` and `hyper4` to the
+unpacked release directories named in `proprietary-files.txt`. Put
+`vbmeta.img` beside the HyperOS 4 partition directories. From this
+device directory, seed the two pinned exceptions before generating
+makefiles for the full set.
+
+```sh
+blobs=../../../vendor/xiaomi/mist/proprietary
+listener=vendor/lib64/libQTEEConnector_listener.so
+bridge=system_ext/app/QtiTelephonyService/QtiTelephonyService.apk
+mkdir -p "$blobs/${listener%/*}" "$blobs/${bridge%/*}"
+cp -n "$sky/$listener" "$blobs/$listener"
+cp -n "$hyper3/$bridge" "$blobs/$bridge"
+./extract-files.py "$hyper4"
+```
+
+Run `./setup-makefiles.py` to regenerate the rules from extracted files.
