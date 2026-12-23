@@ -39,32 +39,54 @@ board configuration, modules and device trees.
 
 ## Firmware
 
-The current OTA configuration leaves the installed radio and bootloader
-firmware in place. The Global device tests used the modem from
-`OS3.0.304.0.WPUMIXM`. A compatible firmware setup on both slots is still
-required. Extracting build inputs does not update those partitions.
+This configuration targets **Global mist** with firmware from
+`17OS4.0.261119.210009701.QCPEGL.S`. It includes the modem, bootloaders
+and other A/B images listed in `proprietary-firmware.txt`. Use the complete
+matching set. Mixing releases or regions is unsupported.
+
+The extractor checks the pinned images before generating the radio rules.
+The stock `vbmeta.img` is used only to recover the countrycode and pvmfw
+hash descriptors. LineageOS generates its own vbmeta partition.
 
 ## Extracting vendor files
 
-The vendor repository contains generated build rules, AVB metadata and
-the files listed in its license inventory. A fresh clone needs the other
-proprietary inputs, including the camera libraries. Use a matching Mist
-OTA or the stock sources below. The ZIP route preserves the executable
-bits needed to reproduce the vendor tree.
+Use a clean checkout. The public vendor branch contains the generated
+rules and a subset of the inputs. Run the commands below from this
+directory. Extraction replaces the local vendor files.
 
-Run `./extract-files.py /path/to/lineage-mist.zip` from this directory.
-The ZIP supplies the installed files and the two AVB descriptors from
-`vbmeta.img`. Keep the six CamX striping libraries local.
+### From a matching LineageOS installation
 
-The extractor checks five platform apps against their pinned build
-inputs after removing signing metadata. This lets the stock and LineageOS
-copies produce the same files. Soong signs the apps with the platform key.
+Use a root-capable development build with the specified Global firmware.
+Run `./extract-files.py` with one authorized device connected. Return ADB
+to its normal mode with `adb unroot` after extraction.
+
+To reproduce executable bits, use the common extract-utils change
+`I11a2885f80e858d8ee51095bce2f76007f095b24` for regular ADB pulls
+(`adb pull -a`). Until the change is available upstream, use a ZIP or
+an unpacked stock dump for a reproducible checkout.
+
+### From a LineageOS ZIP
+
+Run `./extract-files.py /path/to/lineage-mist.zip` for an OTA that
+includes the pinned firmware. For older builds such as `1797888552`,
+first place the 23 matching stock images under the vendor radio directory.
+Set `images` to the unpacked Global HyperOS 4 OTA image directory.
+
+```sh
+radio=../../../vendor/xiaomi/mist/radio
+mkdir -p "$radio"
+sed -n 's/;AB|.*//p' proprietary-firmware.txt | while read -r image; do
+    cp -n "$images/$image" "$radio/$image"
+done
+./extract-files.py /path/to/lineage-mist.zip
+```
+
+### From stock images
 
 For a fresh stock extraction, set `sky`, `hyper3` and `hyper4` to the
-unpacked release directories named in `proprietary-files.txt`. Put
-`vbmeta.img` beside the HyperOS 4 partition directories. From this
-device directory, seed the two pinned exceptions before generating
-makefiles for the full set.
+unpacked release directories named in `proprietary-files.txt`. Place the
+23 firmware images and `vbmeta.img` beside the HyperOS 4 partition
+directories. Seed the two pinned exceptions before extraction.
 
 ```sh
 blobs=../../../vendor/xiaomi/mist/proprietary
