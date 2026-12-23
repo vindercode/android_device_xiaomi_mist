@@ -65,11 +65,6 @@ Use a root-capable development build with the specified Global firmware.
 Run `./extract-files.py` with one authorized device connected. Return ADB
 to its normal mode with `adb unroot` after extraction.
 
-To reproduce executable bits, use the common extract-utils change
-`I11a2885f80e858d8ee51095bce2f76007f095b24` for regular ADB pulls
-(`adb pull -a`). Until the change is available upstream, use a ZIP or
-an unpacked stock dump for a reproducible checkout.
-
 ### From a LineageOS ZIP
 
 Run `./extract-files.py /path/to/lineage-mist.zip` for an OTA that
