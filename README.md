@@ -28,7 +28,7 @@ projects in a LineageOS 24.0 checkout.
 | Checkout path | Repository |
 | --- | --- |
 | `device/xiaomi/mist` | [Device](https://github.com/vindercode/android_device_xiaomi_mist/tree/lineage-24.0) |
-| `vendor/xiaomi/mist` | [Vendor rules and licensed inputs](https://github.com/vindercode/android_vendor_xiaomi_mist/tree/lineage-24.0) |
+| `vendor/xiaomi/mist` | [Vendor](https://github.com/vindercode/android_vendor_xiaomi_mist/tree/lineage-24.0) |
 | `kernel/xiaomi/sm8750` | [Kernel](https://github.com/vindercode/android_kernel_xiaomi_sm8750/tree/lineage-24.0) |
 | `kernel/xiaomi/sm8750-modules` | [Modules](https://github.com/vindercode/android_kernel_xiaomi_sm8750-modules/tree/lineage-24.0) |
 | `kernel/xiaomi/sm8750-devicetrees` | [Devicetrees](https://github.com/vindercode/android_kernel_xiaomi_sm8750-devicetrees/tree/lineage-24.0) |
@@ -48,11 +48,16 @@ The extractor checks the pinned images before generating the radio rules.
 The stock `vbmeta.img` is used only to recover the countrycode and pvmfw
 hash descriptors. LineageOS generates its own vbmeta partition.
 
-## Extracting vendor files
+## Vendor files
 
-Use a clean checkout. The public vendor branch contains the generated
-rules and a subset of the inputs. Run the commands below from this
-directory. Extraction replaces the local vendor files.
+A complete vendor checkout contains 1,964 files under `proprietary/`
+and 23 images under `radio/`. In a checkout with the firmware tracked
+by Git LFS, run `git lfs pull` and `git lfs fsck` from `vendor/xiaomi/mist`
+before using the images.
+
+To populate a partial checkout or regenerate the files, use one of the
+sources below. Run the extraction commands from `device/xiaomi/mist`.
+Extraction replaces local vendor files.
 
 ### From a matching LineageOS installation
 
