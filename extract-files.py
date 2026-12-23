@@ -18,6 +18,7 @@ from extract_utils.module import PinnedFileProcessResult, ProprietaryFile, Propr
 from extract_utils.utils import file_path_sha1
 
 from blob_fixups import blob_fixups, platform_apps
+from firmware_fixups import FIRMWARE_SIZES, trim_slot_padding, verify_firmware
 
 
 def odm_xml_parser(library, partition):
@@ -27,9 +28,21 @@ def odm_xml_parser(library, partition):
 class MistModule(ExtractUtilsModule):
     camera_ndk = "vendor/lib64/libcamera2ndk_vendor_mist.so"
 
-    strict_pins = (camera_ndk, "vendor/lib64/libQTEEConnector_listener.so", *platform_apps)
+    strict_pins = (
+        camera_ndk,
+        "vendor/lib64/libQTEEConnector_listener.so",
+        *platform_apps,
+        *FIRMWARE_SIZES,
+    )
+
+    def write_makefiles(self, legacy, extract_factory):
+        verify_firmware(self.vendor_path, self.radio.file_list.all_files)
+        super().write_makefiles(legacy, extract_factory)
 
     def process_pinned_file(self, file, file_path, restored):
+        if not restored and file.dst in FIRMWARE_SIZES:
+            trim_slot_padding(file, file_path)
+
         # OTA platform signatures differ from stock. Require the same pinned
         # build input after removing the signing metadata in either case.
         if not restored and file.dst in platform_apps:
@@ -63,10 +76,12 @@ module = MistModule(
     ],
 )
 
+module.radio = module.add_firmware_proprietary_file()
+
 # Extract only the descriptors. Never add the stock vbmeta partition to the OTA.
 module.proprietary_files.append(
     ProprietaryFile(
-        module.proprietary_file_path("proprietary-firmware.txt"),
+        module.proprietary_file_path("proprietary-vbmeta.txt"),
         vendor_rel_sub_path="firmware",
         kind=ProprietaryFileType.FIRMWARE,
     )

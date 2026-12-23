@@ -1,2 +1,25 @@
-# AVB descriptors for countrycode and pvmfw
-vbmeta.img;AB;EXTRACT_ONLY
+# Global mist firmware from 17OS4.0.261119.210009701.QCPEGL.S
+
+abl.img;AB|4e2f53453808ade62eac186bd54c2c074952f845
+aop.img;AB|168d94a121ea810ea277483292a9db4bf72115e7
+aop_config.img;AB|b25873abbc374bc8c9aad4f0ff99b73dfccd9106
+bluetooth.img;AB|68af9017abb9ba3095d0cc3277e608c78d9b9cf1
+countrycode.img;AB|a8ade21b095b1f2ee3105255fa58c29a4d4eef16
+cpucp.img;AB|ea311efd359ffe4166eb65e2bcb8b548a3a0d56d
+devcfg.img;AB|27205c02b06e51c0060d511fab9de6b99a62b139
+dsp.img;AB|c09e58b1e124af0d611849e5fce6aae5cba54b70
+featenabler.img;AB|ffd19addcb643643376ae29714614c878fdd497a
+hyp.img;AB|b98a7607adca39c20a2de52d94dd24159175bdef
+imagefv.img;AB|cb3f35de524800e00f1127a6957d52da97e4be59
+keymaster.img;AB|da0287ae2ae93881f9a2970f8a7746bf2e13f736
+modem.img;AB|60d833691686d6676a5d461f44a8b057e6e5a946
+multiimgoem.img;AB|0eba9e407f316cab0a3d11a4697e139e65e1c701
+pvmfw.img;AB|cebd92169c74f2577d0a64b38efe6de8ab620c10
+qupfw.img;AB|d12b6bc878d538ca9a8046984155fdead5b9785c
+shrm.img;AB|7d9cd1cfcb792c6e36b41dac9a8966ca4a62b141
+tz.img;AB|f649182680d196cfe85abd86ed2220e0be775813
+uefi.img;AB|608cb07ea52ac0fbe727d40f508943f7c37cf4ba
+uefisecapp.img;AB|248c6eeae99efae6553d0d4d998a6b3430039535
+xbl.img;AB|59f865f9cc7cd1b83cb21dac1c762b4369394b3f
+xbl_config.img;AB|8d84156d78cd9675d463f09f5bd5af03bb1ba091
+xbl_ramdump.img;AB|98dc50a48dd6c8ac00c65f70108d3634cad83b25

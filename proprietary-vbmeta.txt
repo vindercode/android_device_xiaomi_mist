@@ -1,0 +1,2 @@
+# AVB descriptors for countrycode and pvmfw
+vbmeta.img;AB;EXTRACT_ONLY
